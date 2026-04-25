@@ -10,14 +10,25 @@
         :root {
             --primary: #336791;
             --primary-light: #4a8db7;
+            --primary-dark: #264d6e;
             --accent: #f97316;
+            --accent-light: #fb923c;
             --bg: #0f172a;
-            --bg-card: #1e293b;
+            --bg-lighter: #131c31;
+            --bg-card: rgba(30, 41, 59, 0.6);
+            --bg-card-solid: #1e293b;
             --bg-card-hover: #273548;
+            --bg-code: #0d1117;
             --text: #e2e8f0;
             --text-muted: #94a3b8;
+            --text-bright: #f1f5f9;
             --border: #334155;
+            --border-light: rgba(51, 103, 145, 0.3);
             --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --glow-blue: 0 0 30px rgba(51, 103, 145, 0.3);
+            --glow-orange: 0 0 30px rgba(249, 115, 22, 0.2);
         }
 
         html { scroll-behavior: smooth; }
@@ -26,389 +37,2887 @@
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.7;
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        /* NAV */
+        /* =============================================
+           ANIMATED BACKGROUND EFFECTS
+           ============================================= */
+
+        /* Gradient mesh background */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -3;
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(51, 103, 145, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 30%, rgba(249, 115, 22, 0.07) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 80%, rgba(51, 103, 145, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 70%, rgba(249, 115, 22, 0.05) 0%, transparent 40%);
+            animation: meshShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes meshShift {
+            0% {
+                background:
+                    radial-gradient(ellipse at 15% 20%, rgba(51, 103, 145, 0.12) 0%, transparent 50%),
+                    radial-gradient(ellipse at 85% 30%, rgba(249, 115, 22, 0.07) 0%, transparent 45%),
+                    radial-gradient(ellipse at 50% 80%, rgba(51, 103, 145, 0.08) 0%, transparent 50%),
+                    radial-gradient(ellipse at 20% 70%, rgba(249, 115, 22, 0.05) 0%, transparent 40%);
+            }
+            50% {
+                background:
+                    radial-gradient(ellipse at 40% 30%, rgba(51, 103, 145, 0.15) 0%, transparent 50%),
+                    radial-gradient(ellipse at 70% 60%, rgba(249, 115, 22, 0.09) 0%, transparent 45%),
+                    radial-gradient(ellipse at 30% 70%, rgba(51, 103, 145, 0.1) 0%, transparent 50%),
+                    radial-gradient(ellipse at 80% 20%, rgba(249, 115, 22, 0.06) 0%, transparent 40%);
+            }
+            100% {
+                background:
+                    radial-gradient(ellipse at 60% 10%, rgba(51, 103, 145, 0.14) 0%, transparent 50%),
+                    radial-gradient(ellipse at 20% 50%, rgba(249, 115, 22, 0.08) 0%, transparent 45%),
+                    radial-gradient(ellipse at 70% 80%, rgba(51, 103, 145, 0.09) 0%, transparent 50%),
+                    radial-gradient(ellipse at 50% 40%, rgba(249, 115, 22, 0.07) 0%, transparent 40%);
+            }
+        }
+
+        /* Dot grid pattern overlay */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -2;
+            background-image: radial-gradient(circle, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(51, 103, 145, 0.25), transparent 70%);
+            top: 5%; left: -5%;
+            animation: orbFloat1 18s ease-in-out infinite alternate;
+            opacity: 1;
+        }
+        @keyframes orbFloat1 {
+            0%   { transform: translate(0, 0) scale(1); }
+            33%  { transform: translate(80px, 60px) scale(1.1); }
+            66%  { transform: translate(40px, 120px) scale(0.95); }
+            100% { transform: translate(100px, 30px) scale(1.05); }
+        }
+
+        .orb-2 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.15), transparent 70%);
+            top: 20%; right: -5%;
+            animation: orbFloat2 22s ease-in-out infinite alternate;
+            opacity: 1;
+        }
+        @keyframes orbFloat2 {
+            0%   { transform: translate(0, 0) scale(1); }
+            33%  { transform: translate(-70px, 80px) scale(1.15); }
+            66%  { transform: translate(-30px, -40px) scale(0.9); }
+            100% { transform: translate(-90px, 50px) scale(1.08); }
+        }
+
+        .orb-3 {
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, rgba(51, 103, 145, 0.2), transparent 70%);
+            bottom: 20%; left: 10%;
+            animation: orbFloat3 25s ease-in-out infinite alternate;
+            opacity: 1;
+        }
+        @keyframes orbFloat3 {
+            0%   { transform: translate(0, 0) scale(1); }
+            50%  { transform: translate(60px, -70px) scale(1.12); }
+            100% { transform: translate(-40px, -30px) scale(0.92); }
+        }
+
+        .orb-4 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.12), transparent 70%);
+            bottom: 10%; right: 15%;
+            animation: orbFloat4 20s ease-in-out infinite alternate;
+            opacity: 1;
+        }
+        @keyframes orbFloat4 {
+            0%   { transform: translate(0, 0) scale(1); }
+            50%  { transform: translate(-50px, -60px) scale(1.1); }
+            100% { transform: translate(30px, -90px) scale(0.95); }
+        }
+
+        .orb-5 {
+            width: 250px; height: 250px;
+            background: radial-gradient(circle, rgba(74, 141, 183, 0.18), transparent 70%);
+            top: 50%; left: 50%;
+            animation: orbFloat5 28s ease-in-out infinite alternate;
+            opacity: 1;
+        }
+        @keyframes orbFloat5 {
+            0%   { transform: translate(-50%, -50%) scale(1); }
+            33%  { transform: translate(calc(-50% + 100px), calc(-50% + 80px)) scale(1.2); }
+            66%  { transform: translate(calc(-50% - 60px), calc(-50% - 40px)) scale(0.85); }
+            100% { transform: translate(calc(-50% + 40px), calc(-50% - 70px)) scale(1.1); }
+        }
+
+        .orb-6 {
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.1), transparent 70%);
+            top: 70%; left: 30%;
+            filter: blur(60px);
+            animation: orbFloat6 15s ease-in-out infinite alternate;
+            opacity: 1;
+        }
+        @keyframes orbFloat6 {
+            0%   { transform: translate(0, 0); }
+            100% { transform: translate(80px, -100px); }
+        }
+
+        /* Floating particle dots */
+        .particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle-1 {
+            width: 4px; height: 4px;
+            background: var(--primary-light);
+            top: 15%; left: 25%;
+            animation: particleDrift1 12s ease-in-out infinite;
+            opacity: 0.6;
+            box-shadow: 0 0 8px var(--primary-light);
+        }
+        @keyframes particleDrift1 {
+            0%, 100% { transform: translate(0, 0); opacity: 0.6; }
+            25% { transform: translate(30px, -40px); opacity: 0.9; }
+            50% { transform: translate(-20px, -80px); opacity: 0.4; }
+            75% { transform: translate(40px, -30px); opacity: 0.8; }
+        }
+
+        .particle-2 {
+            width: 3px; height: 3px;
+            background: var(--accent);
+            top: 35%; right: 20%;
+            animation: particleDrift2 16s ease-in-out infinite;
+            opacity: 0.5;
+            box-shadow: 0 0 6px var(--accent);
+        }
+        @keyframes particleDrift2 {
+            0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+            33% { transform: translate(-40px, 30px); opacity: 0.8; }
+            66% { transform: translate(20px, -50px); opacity: 0.3; }
+        }
+
+        .particle-3 {
+            width: 5px; height: 5px;
+            background: var(--primary);
+            top: 60%; left: 15%;
+            animation: particleDrift3 20s ease-in-out infinite;
+            opacity: 0.4;
+            box-shadow: 0 0 10px var(--primary);
+        }
+        @keyframes particleDrift3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(60px, -40px); opacity: 0.7; }
+        }
+
+        .particle-4 {
+            width: 3px; height: 3px;
+            background: var(--accent-light);
+            top: 80%; right: 30%;
+            animation: particleDrift4 14s ease-in-out infinite;
+            opacity: 0.5;
+            box-shadow: 0 0 6px var(--accent-light);
+        }
+        @keyframes particleDrift4 {
+            0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+            50% { transform: translate(-30px, -70px); opacity: 0.8; }
+        }
+
+        .particle-5 {
+            width: 4px; height: 4px;
+            background: var(--primary-light);
+            top: 45%; left: 70%;
+            animation: particleDrift5 18s ease-in-out infinite;
+            opacity: 0.3;
+            box-shadow: 0 0 8px var(--primary-light);
+        }
+        @keyframes particleDrift5 {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(20px, 50px); opacity: 0.7; }
+            66% { transform: translate(-40px, 20px); opacity: 0.4; }
+        }
+
+        .particle-6 {
+            width: 2px; height: 2px;
+            background: #fff;
+            top: 25%; left: 55%;
+            animation: particleDrift6 10s ease-in-out infinite;
+            opacity: 0.4;
+            box-shadow: 0 0 4px #fff;
+        }
+        @keyframes particleDrift6 {
+            0%, 100% { transform: translate(0, 0); opacity: 0.4; }
+            50% { transform: translate(15px, -25px); opacity: 0.7; }
+        }
+
+        .particle-7 {
+            width: 3px; height: 3px;
+            background: var(--accent);
+            top: 90%; left: 45%;
+            animation: particleDrift7 22s ease-in-out infinite;
+            opacity: 0.3;
+            box-shadow: 0 0 6px var(--accent);
+        }
+        @keyframes particleDrift7 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, -60px); opacity: 0.6; }
+        }
+
+        .particle-8 {
+            width: 4px; height: 4px;
+            background: var(--primary-light);
+            top: 10%; right: 40%;
+            animation: particleDrift8 24s ease-in-out infinite;
+            opacity: 0.35;
+            box-shadow: 0 0 8px var(--primary-light);
+        }
+        @keyframes particleDrift8 {
+            0%, 100% { transform: translate(0, 0); opacity: 0.35; }
+            25% { transform: translate(-25px, 35px); opacity: 0.6; }
+            75% { transform: translate(35px, -20px); opacity: 0.5; }
+        }
+
+        /* =============================================
+           NAVIGATION
+           ============================================= */
         nav {
             position: fixed; top: 0; width: 100%; z-index: 100;
-            backdrop-filter: blur(20px);
-            background: rgba(15, 23, 42, .8);
-            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            background: rgba(15, 23, 42, 0.75);
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+            transition: background 0.3s;
         }
         .nav-inner {
             max-width: 1200px; margin: auto;
             display: flex; align-items: center; justify-content: space-between;
-            padding: 1rem 2rem;
+            padding: 0.9rem 2rem;
         }
-        .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary-light); text-decoration: none; }
+        .logo {
+            font-weight: 900; font-size: 1.35rem; color: var(--primary-light);
+            text-decoration: none; letter-spacing: -0.5px;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
         .logo span { color: var(--accent); }
-        nav ul { list-style: none; display: flex; gap: 2rem; }
-        nav a { color: var(--text-muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+        .logo-icon {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; color: #fff; font-weight: 800;
+        }
+        nav ul { list-style: none; display: flex; gap: 1.8rem; align-items: center; }
+        nav a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.88rem;
+            transition: color 0.25s; font-weight: 500;
+        }
         nav a:hover { color: #fff; }
 
-        /* HERO */
+        /* =============================================
+           HERO SECTION
+           ============================================= */
         .hero {
             min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            text-align: center; padding: 6rem 2rem 4rem;
-            background:
-                radial-gradient(ellipse at 20% 50%, rgba(51,103,145,.15) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 20%, rgba(249,115,22,.08) 0%, transparent 50%);
+            text-align: center; padding: 7rem 2rem 5rem;
+            position: relative;
         }
-        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(51, 103, 145, 0.15), transparent 70%);
+            filter: blur(60px);
+            animation: heroPulse 8s ease-in-out infinite alternate;
+        }
+        @keyframes heroPulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 900;
+            line-height: 1.08; margin-bottom: 1.5rem; letter-spacing: -2px;
+        }
         .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 50%, var(--primary-light) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientText 6s ease-in-out infinite;
+        }
+        @keyframes gradientText {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 200% center; }
+        }
+        .hero p {
+            font-size: 1.2rem; color: var(--text-muted); max-width: 640px;
+            margin: 0 auto 2.5rem; line-height: 1.8;
+        }
+        .hero-stats {
+            display: flex; gap: 3rem; justify-content: center; margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-num {
+            font-size: 2rem; font-weight: 900;
             background: linear-gradient(135deg, var(--primary-light), var(--accent));
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
-        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2.5rem; }
-        .btn {
-            display: inline-block; padding: .9rem 2.4rem; border-radius: 99px;
-            font-weight: 700; text-decoration: none; font-size: 1rem; transition: transform .2s, box-shadow .2s;
-        }
-        .btn:hover { transform: translateY(-2px); }
-        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; box-shadow: 0 4px 24px rgba(51,103,145,.4); }
-        .btn-outline { border: 2px solid var(--border); color: var(--text); margin-left: 1rem; }
-        .btn-outline:hover { border-color: var(--primary-light); }
+        .hero-stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem; }
 
         .badge {
-            display: inline-block; padding: .4rem 1rem; border-radius: 99px; font-size: .8rem;
-            background: rgba(51,103,145,.15); color: var(--primary-light); border: 1px solid rgba(51,103,145,.3);
+            display: inline-block; padding: 0.45rem 1.2rem; border-radius: 99px; font-size: 0.82rem;
+            background: rgba(51, 103, 145, 0.15); color: var(--primary-light);
+            border: 1px solid rgba(51, 103, 145, 0.3);
             margin-bottom: 1.5rem; font-weight: 600;
+            animation: badgeGlow 4s ease-in-out infinite alternate;
+        }
+        @keyframes badgeGlow {
+            0% { box-shadow: 0 0 10px rgba(51, 103, 145, 0.1); }
+            100% { box-shadow: 0 0 20px rgba(51, 103, 145, 0.25); }
         }
 
-        /* SECTIONS */
-        section { padding: 6rem 2rem; }
-        .container { max-width: 1200px; margin: auto; }
-        .section-title {
-            text-align: center; margin-bottom: 4rem;
+        .btn {
+            display: inline-block; padding: 0.95rem 2.5rem; border-radius: 99px;
+            font-weight: 700; text-decoration: none; font-size: 1rem;
+            transition: transform 0.25s, box-shadow 0.25s;
         }
-        .section-title h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: .75rem; }
-        .section-title p { color: var(--text-muted); font-size: 1.1rem; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff; box-shadow: 0 4px 24px rgba(51, 103, 145, 0.4);
+        }
+        .btn-primary:hover { box-shadow: 0 8px 32px rgba(51, 103, 145, 0.6); }
+        .btn-outline {
+            border: 2px solid var(--border); color: var(--text); margin-left: 1rem;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+        .btn-outline:hover { border-color: var(--primary-light); box-shadow: var(--glow-blue); }
 
-        /* CARDS GRID */
+        /* =============================================
+           GENERAL SECTIONS & CONTAINERS
+           ============================================= */
+        section { padding: 5rem 2rem; position: relative; }
+        .container { max-width: 1100px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 3.5rem; }
+        .section-title h2 {
+            font-size: 2.2rem; font-weight: 800; margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+        .section-title p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* =============================================
+           FEATURE CARDS
+           ============================================= */
         .grid { display: grid; gap: 1.5rem; }
-        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
 
         .card {
             background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 2rem;
-            transition: transform .25s, border-color .25s, background .25s;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
         }
-        .card:hover { transform: translateY(-4px); border-color: var(--primary-light); background: var(--bg-card-hover); }
+        .card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-light), var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-light);
+            box-shadow: var(--glow-blue);
+        }
+        .card:hover::before { opacity: 1; }
         .card-icon {
-            width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-            font-size: 1.6rem; margin-bottom: 1.25rem;
-            background: linear-gradient(135deg, rgba(51,103,145,.2), rgba(249,115,22,.15));
+            width: 56px; height: 56px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, rgba(51, 103, 145, 0.2), rgba(249, 115, 22, 0.12));
+            border: 1px solid rgba(51, 103, 145, 0.15);
         }
-        .card h3 { font-size: 1.2rem; margin-bottom: .5rem; }
-        .card p { color: var(--text-muted); font-size: .95rem; }
+        .card-icon svg { width: 24px; height: 24px; color: var(--accent-light); }
+        .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; font-weight: 700; }
+        .card p { color: var(--text-muted); font-size: 0.93rem; }
 
-        /* CHAPTERS */
-        .chapter-list { counter-reset: chapter; }
-        .chapter-item {
-            display: flex; gap: 1.5rem; padding: 1.5rem 0;
-            border-bottom: 1px solid var(--border);
-            align-items: flex-start;
+        /* =============================================
+           TABLE OF CONTENTS
+           ============================================= */
+        .toc-section { background: rgba(30, 41, 59, 0.3); }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1rem;
         }
-        .chapter-num {
-            counter-increment: chapter;
-            min-width: 48px; height: 48px; border-radius: 12px;
+        .toc-item {
+            display: flex; align-items: flex-start; gap: 1rem;
+            padding: 1.2rem 1.4rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            text-decoration: none; color: var(--text);
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+        .toc-item::after {
+            content: '';
+            position: absolute; bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s;
+        }
+        .toc-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-light);
+            box-shadow: 0 4px 20px rgba(51, 103, 145, 0.15);
+        }
+        .toc-item:hover::after { transform: scaleX(1); }
+        .toc-num {
+            min-width: 40px; height: 40px; border-radius: 10px;
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             display: flex; align-items: center; justify-content: center;
-            font-weight: 800; font-size: 1.1rem; color: #fff;
+            font-weight: 800; font-size: 0.95rem; color: #fff;
+            flex-shrink: 0;
         }
-        .chapter-info h3 { font-size: 1.1rem; margin-bottom: .25rem; }
-        .chapter-info p { color: var(--text-muted); font-size: .9rem; }
-        .chapter-tag {
-            display: inline-block; padding: .2rem .6rem; border-radius: 6px; font-size: .7rem;
-            background: rgba(249,115,22,.12); color: var(--accent); margin-top: .5rem; font-weight: 600;
+        .toc-text h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.2rem; }
+        .toc-text p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+        .toc-tag {
+            display: inline-block; padding: 0.15rem 0.5rem; border-radius: 5px;
+            font-size: 0.68rem; font-weight: 700; margin-top: 0.35rem;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .toc-tag.beginner { background: rgba(34, 197, 94, 0.12); color: #4ade80; }
+        .toc-tag.intermediate { background: rgba(249, 115, 22, 0.12); color: var(--accent); }
+        .toc-tag.advanced { background: rgba(239, 68, 68, 0.12); color: #f87171; }
+
+        /* =============================================
+           CHAPTER SECTIONS
+           ============================================= */
+        .chapter {
+            padding: 5rem 2rem;
+            border-top: 1px solid rgba(51, 65, 85, 0.3);
+        }
+        .chapter:nth-child(even) { background: rgba(30, 41, 59, 0.15); }
+
+        .chapter-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .chapter-label {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            font-size: 0.85rem; font-weight: 700; color: var(--accent);
+            text-transform: uppercase; letter-spacing: 1.5px;
+            margin-bottom: 0.8rem;
+        }
+        .chapter-label-num {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; color: #fff; font-weight: 800;
+        }
+        .chapter h2 {
+            font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;
+            letter-spacing: -0.5px; line-height: 1.2;
+        }
+        .chapter-desc {
+            font-size: 1.1rem; color: var(--text-muted); max-width: 700px;
+            line-height: 1.7;
         }
 
-        /* CODE BLOCK */
-        .code-block {
-            background: #0d1117; border: 1px solid var(--border); border-radius: 12px;
-            padding: 1.5rem; overflow-x: auto; font-size: .9rem; line-height: 1.8;
+        .chapter-content h3 {
+            font-size: 1.35rem; font-weight: 700; margin: 2.5rem 0 1rem;
+            color: var(--text-bright);
+            padding-left: 1rem;
+            border-left: 3px solid var(--primary-light);
         }
-        .code-block code { font-family: 'Fira Code', 'Cascadia Code', monospace; }
-        .kw { color: #ff7b72; }
+        .chapter-content h4 {
+            font-size: 1.1rem; font-weight: 700; margin: 2rem 0 0.8rem;
+            color: var(--text);
+        }
+        .chapter-content p {
+            margin-bottom: 1.2rem; color: var(--text-muted);
+            font-size: 1rem; line-height: 1.85; max-width: 800px;
+        }
+        .chapter-content ul, .chapter-content ol {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--text-muted);
+        }
+        .chapter-content li {
+            margin-bottom: 0.5rem; line-height: 1.7;
+        }
+        .chapter-content strong { color: var(--text); }
+
+        /* =============================================
+           CODE BLOCKS
+           ============================================= */
+        .code-block {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1.5rem 0 2rem;
+            position: relative;
+        }
+        .code-block::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
+            opacity: 0.5;
+        }
+        .code-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.7rem 1.2rem;
+            background: rgba(30, 41, 59, 0.5);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.78rem; color: var(--text-muted); font-weight: 600;
+        }
+        .code-dots {
+            display: flex; gap: 6px;
+        }
+        .code-dots span {
+            width: 10px; height: 10px; border-radius: 50%;
+        }
+        .code-dots span:nth-child(1) { background: #ff5f57; }
+        .code-dots span:nth-child(2) { background: #febc2e; }
+        .code-dots span:nth-child(3) { background: #28c840; }
+
+        .code-body {
+            padding: 1.4rem 1.5rem;
+            overflow-x: auto;
+            font-size: 0.88rem;
+            line-height: 1.85;
+        }
+        .code-body code {
+            font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', 'Consolas', monospace;
+            white-space: pre;
+        }
+        .kw { color: #ff7b72; font-weight: 600; }
         .fn { color: #d2a8ff; }
         .str { color: #a5d6ff; }
-        .cm { color: #8b949e; }
+        .cm { color: #8b949e; font-style: italic; }
         .num { color: #79c0ff; }
+        .type { color: #ffa657; }
+        .op { color: #c9d1d9; }
+        .var { color: #7ee787; }
 
-        /* CTA */
-        .cta {
-            text-align: center; padding: 5rem 2rem;
-            background: linear-gradient(135deg, rgba(51,103,145,.12), rgba(249,115,22,.08));
-            border-radius: var(--radius); margin: 2rem auto; max-width: 1200px;
+        /* =============================================
+           TIP / INFO / WARNING BOXES
+           ============================================= */
+        .tip-box {
+            padding: 1.4rem 1.6rem;
+            border-radius: var(--radius-sm);
+            margin: 1.5rem 0 2rem;
+            position: relative;
+            overflow: hidden;
         }
-        .cta h2 { font-size: 2rem; margin-bottom: 1rem; }
-        .cta p { color: var(--text-muted); margin-bottom: 2rem; }
+        .tip-box::before {
+            content: '';
+            position: absolute; top: 0; left: 0; bottom: 0;
+            width: 4px;
+        }
+        .tip-box h4 {
+            font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .tip-box p, .tip-box ul { font-size: 0.9rem; color: var(--text-muted); }
+        .tip-box ul { margin: 0.5rem 0 0 1.2rem; }
+        .tip-box li { margin-bottom: 0.3rem; }
 
-        /* FOOTER */
+        .tip-box.tip {
+            background: rgba(51, 103, 145, 0.1);
+            border: 1px solid rgba(51, 103, 145, 0.2);
+        }
+        .tip-box.tip::before { background: var(--primary-light); }
+        .tip-box.tip h4 { color: var(--primary-light); }
+
+        .tip-box.warning {
+            background: rgba(249, 115, 22, 0.08);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+        }
+        .tip-box.warning::before { background: var(--accent); }
+        .tip-box.warning h4 { color: var(--accent); }
+
+        .tip-box.best-practice {
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+        .tip-box.best-practice::before { background: #4ade80; }
+        .tip-box.best-practice h4 { color: #4ade80; }
+
+        /* =============================================
+           EXERCISE BOXES
+           ============================================= */
+        .exercise-box {
+            background: rgba(249, 115, 22, 0.06);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            border-radius: var(--radius);
+            padding: 1.8rem 2rem;
+            margin: 2rem 0 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .exercise-box::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--primary-light));
+        }
+        .exercise-box h4 {
+            font-size: 1.05rem; font-weight: 700; color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+        .exercise-box ol, .exercise-box ul {
+            margin: 0.5rem 0 0 1.3rem; color: var(--text-muted);
+        }
+        .exercise-box li {
+            margin-bottom: 0.5rem; font-size: 0.93rem; line-height: 1.7;
+        }
+        .exercise-box p {
+            font-size: 0.93rem; color: var(--text-muted); margin-bottom: 0.8rem;
+        }
+
+        /* =============================================
+           TEXT DIAGRAM BOXES
+           ============================================= */
+        .diagram-box {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0 2rem;
+            font-family: 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre;
+            color: var(--text-muted);
+        }
+
+        /* =============================================
+           FOOTER
+           ============================================= */
         footer {
             text-align: center; padding: 3rem 2rem;
-            border-top: 1px solid var(--border); color: var(--text-muted); font-size: .85rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted); font-size: 0.85rem;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute; top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 200px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
         }
 
+        /* =============================================
+           RESPONSIVE
+           ============================================= */
         @media (max-width: 768px) {
             nav ul { display: none; }
             .grid-2, .grid-3 { grid-template-columns: 1fr; }
-            .btn-outline { margin-left: 0; margin-top: .75rem; display: block; }
+            .toc-grid { grid-template-columns: 1fr; }
+            .btn-outline { margin-left: 0; margin-top: 0.75rem; display: block; }
+            .hero h1 { font-size: 2.4rem; letter-spacing: -1px; }
+            .hero-stats { gap: 1.5rem; }
+            section, .chapter { padding: 3rem 1.2rem; }
+            .chapter h2 { font-size: 1.6rem; }
+            .code-body { padding: 1rem; font-size: 0.8rem; }
+            .orb { display: none; }
+        }
+
+        /* Scroll indicator line */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 200;
+            width: 0%;
+            /* CSS-only workaround: we use animation-timeline in supporting browsers */
+        }
+
+        /* Selection color */
+        ::selection {
+            background: rgba(51, 103, 145, 0.4);
+            color: #fff;
         }
     </style>
 </head>
 <body>
 
+<!-- Animated Background Elements -->
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="orb orb-4"></div>
+<div class="orb orb-5"></div>
+<div class="orb orb-6"></div>
+<div class="particle particle-1"></div>
+<div class="particle particle-2"></div>
+<div class="particle particle-3"></div>
+<div class="particle particle-4"></div>
+<div class="particle particle-5"></div>
+<div class="particle particle-6"></div>
+<div class="particle particle-7"></div>
+<div class="particle particle-8"></div>
+
+<!-- Navigation -->
 <nav>
     <div class="nav-inner">
-        <a href="#" class="logo">Pg<span>Learn</span></a>
+        <a href="#" class="logo">
+            <div class="logo-icon">Pg</div>
+            Pg<span>Learn</span>
+        </a>
         <ul>
             <li><a href="#programme">Programme</a></li>
-            <li><a href="#chapitres">Chapitres</a></li>
-            <li><a href="#pratique">Pratique</a></li>
-            <li><a href="#commencer">Commencer</a></li>
+            <li><a href="#toc">Chapitres</a></li>
+            <li><a href="#ch1">Commencer</a></li>
+            <li><a href="#ch9">Avance</a></li>
         </ul>
     </div>
 </nav>
 
+<!-- Hero Section -->
 <section class="hero">
-    <div>
-        <div class="badge">🐘 Cours Complet — Édition 2026</div>
-        <h1>Maîtrisez<br><span class="gradient">PostgreSQL</span></h1>
-        <p>Du premier SELECT aux requêtes avancées, apprenez à concevoir, interroger et optimiser des bases de données relationnelles avec PostgreSQL.</p>
-        <a href="#programme" class="btn btn-primary">Découvrir le programme</a>
-        <a href="#chapitres" class="btn btn-outline">Voir les chapitres</a>
+    <div class="hero-content">
+        <div class="badge">Cours Complet -- Edition 2026</div>
+        <h1>Maitrisez<br><span class="gradient">PostgreSQL</span></h1>
+        <p>Du premier SELECT aux requetes les plus avancees : apprenez a concevoir, interroger et optimiser des bases de donnees relationnelles avec le SGBD open-source le plus puissant au monde.</p>
+        <a href="#toc" class="btn btn-primary">Decouvrir le programme</a>
+        <a href="#ch1" class="btn btn-outline">Commencer le cours</a>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-num">12</div>
+                <div class="hero-stat-label">Chapitres</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">120+</div>
+                <div class="hero-stat-label">Exemples SQL</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">48</div>
+                <div class="hero-stat-label">Exercices</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">100%</div>
+                <div class="hero-stat-label">Gratuit</div>
+            </div>
+        </div>
     </div>
 </section>
 
+<!-- Why PostgreSQL Section -->
 <section id="programme">
     <div class="container">
         <div class="section-title">
             <h2>Pourquoi PostgreSQL ?</h2>
-            <p>Le SGBD open-source le plus puissant et le plus fiable au monde.</p>
+            <p>Le SGBD open-source le plus puissant, le plus fiable et le plus riche en fonctionnalites au monde.</p>
         </div>
         <div class="grid grid-3">
             <div class="card">
-                <div class="card-icon">🏗️</div>
-                <h3>Modélisation Relationnelle</h3>
-                <p>Apprenez à concevoir des schémas normalisés, définir des clés primaires, étrangères et des contraintes d'intégrité.</p>
+                <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+                <h3>Modelisation Relationnelle</h3>
+                <p>Concevez des schemas normalises, definissez des cles primaires et etrangeres, et maitrisez les contraintes d'integrite.</p>
             </div>
             <div class="card">
-                <div class="card-icon">⚡</div>
-                <h3>Requêtes SQL Avancées</h3>
-                <p>Jointures, sous-requêtes, fonctions de fenêtrage, CTE récursifs — tout le SQL moderne à votre portée.</p>
+                <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                <h3>Requetes SQL Avancees</h3>
+                <p>Jointures, sous-requetes, fonctions de fenetrage, CTE recursifs -- tout le SQL moderne a votre portee.</p>
             </div>
             <div class="card">
-                <div class="card-icon">🔒</div>
-                <h3>Sécurité & Rôles</h3>
-                <p>Gérez les utilisateurs, les permissions et les politiques de sécurité au niveau des lignes (RLS).</p>
+                <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h3>Securite et Roles</h3>
+                <p>Gerez les utilisateurs, les permissions et les politiques de securite au niveau des lignes (RLS).</p>
             </div>
             <div class="card">
-                <div class="card-icon">📊</div>
-                <h3>Indexation & Performance</h3>
-                <p>Comprenez les index B-tree, GIN, GiST et apprenez à lire les plans d'exécution avec EXPLAIN ANALYZE.</p>
+                <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+                <h3>Indexation et Performance</h3>
+                <p>Comprenez les index B-tree, GIN, GiST et apprenez a lire les plans d'execution avec EXPLAIN ANALYZE.</p>
             </div>
             <div class="card">
-                <div class="card-icon">🔄</div>
-                <h3>Transactions & ACID</h3>
-                <p>Maîtrisez les niveaux d'isolation, le verrouillage et la gestion concurrente des données.</p>
+                <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div>
+                <h3>Transactions et ACID</h3>
+                <p>Maitrisez les niveaux d'isolation, le verrouillage et la gestion concurrente des donnees via MVCC.</p>
             </div>
             <div class="card">
-                <div class="card-icon">🧩</div>
-                <h3>Extensions & JSON</h3>
-                <p>Explorez JSONB, PostGIS, pg_trgm et les extensions qui rendent PostgreSQL unique.</p>
+                <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+                <h3>Administration</h3>
+                <p>Sauvegardez, repliquez, surveillez et maintenez vos bases de donnees en production.</p>
             </div>
         </div>
     </div>
 </section>
 
-<section id="chapitres" style="background: rgba(30,41,59,.5);">
+<!-- Table of Contents -->
+<section id="toc" class="toc-section">
     <div class="container">
         <div class="section-title">
             <h2>Plan du Cours</h2>
-            <p>12 chapitres progressifs, du débutant à l'avancé.</p>
+            <p>12 chapitres progressifs, du debutant a l'expert.</p>
         </div>
-        <div class="chapter-list">
-            <div class="chapter-item">
-                <div class="chapter-num">1</div>
-                <div class="chapter-info">
-                    <h3>Introduction aux Bases de Données</h3>
-                    <p>Concepts fondamentaux, modèle relationnel, algèbre relationnelle et installation de PostgreSQL.</p>
-                    <span class="chapter-tag">Débutant</span>
+        <div class="toc-grid">
+            <a href="#ch1" class="toc-item">
+                <div class="toc-num">1</div>
+                <div class="toc-text">
+                    <h3>Introduction aux Bases de Donnees</h3>
+                    <p>Concepts fondamentaux, modele relationnel et installation de PostgreSQL.</p>
+                    <span class="toc-tag beginner">Debutant</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">2</div>
-                <div class="chapter-info">
-                    <h3>Créer et Gérer des Tables</h3>
-                    <p>CREATE TABLE, types de données, contraintes NOT NULL, UNIQUE, CHECK et valeurs par défaut.</p>
-                    <span class="chapter-tag">Débutant</span>
+            </a>
+            <a href="#ch2" class="toc-item">
+                <div class="toc-num">2</div>
+                <div class="toc-text">
+                    <h3>Creer et Gerer des Tables</h3>
+                    <p>CREATE TABLE, types de donnees, contraintes et ALTER TABLE.</p>
+                    <span class="toc-tag beginner">Debutant</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">3</div>
-                <div class="chapter-info">
-                    <h3>CRUD — Manipuler les Données</h3>
-                    <p>INSERT, SELECT, UPDATE, DELETE — les opérations fondamentales sur les données.</p>
-                    <span class="chapter-tag">Débutant</span>
+            </a>
+            <a href="#ch3" class="toc-item">
+                <div class="toc-num">3</div>
+                <div class="toc-text">
+                    <h3>CRUD -- Manipuler les Donnees</h3>
+                    <p>INSERT, SELECT, UPDATE, DELETE : les operations fondamentales.</p>
+                    <span class="toc-tag beginner">Debutant</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">4</div>
-                <div class="chapter-info">
+            </a>
+            <a href="#ch4" class="toc-item">
+                <div class="toc-num">4</div>
+                <div class="toc-text">
                     <h3>Filtrage et Tri</h3>
-                    <p>WHERE, ORDER BY, LIMIT, OFFSET, LIKE, BETWEEN, IN et les opérateurs logiques.</p>
-                    <span class="chapter-tag">Débutant</span>
+                    <p>WHERE, ORDER BY, LIMIT, LIKE, BETWEEN, IN et operateurs.</p>
+                    <span class="toc-tag beginner">Debutant</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">5</div>
-                <div class="chapter-info">
+            </a>
+            <a href="#ch5" class="toc-item">
+                <div class="toc-num">5</div>
+                <div class="toc-text">
                     <h3>Jointures entre Tables</h3>
-                    <p>INNER JOIN, LEFT/RIGHT JOIN, FULL JOIN, CROSS JOIN et les auto-jointures.</p>
-                    <span class="chapter-tag">Intermédiaire</span>
+                    <p>INNER, LEFT, RIGHT, FULL, CROSS JOIN et auto-jointures.</p>
+                    <span class="toc-tag intermediate">Intermediaire</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">6</div>
-                <div class="chapter-info">
-                    <h3>Agrégation et Regroupement</h3>
-                    <p>GROUP BY, HAVING, COUNT, SUM, AVG, MIN, MAX et les fonctions d'agrégation.</p>
-                    <span class="chapter-tag">Intermédiaire</span>
+            </a>
+            <a href="#ch6" class="toc-item">
+                <div class="toc-num">6</div>
+                <div class="toc-text">
+                    <h3>Agregation et Regroupement</h3>
+                    <p>GROUP BY, HAVING, COUNT, SUM, AVG, MIN, MAX.</p>
+                    <span class="toc-tag intermediate">Intermediaire</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">7</div>
-                <div class="chapter-info">
-                    <h3>Sous-requêtes et CTE</h3>
-                    <p>Sous-requêtes corrélées, WITH (Common Table Expressions) et CTE récursifs.</p>
-                    <span class="chapter-tag">Intermédiaire</span>
+            </a>
+            <a href="#ch7" class="toc-item">
+                <div class="toc-num">7</div>
+                <div class="toc-text">
+                    <h3>Sous-requetes et CTE</h3>
+                    <p>Sous-requetes correlees, WITH et CTE recursifs.</p>
+                    <span class="toc-tag intermediate">Intermediaire</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">8</div>
-                <div class="chapter-info">
-                    <h3>Fonctions de Fenêtrage</h3>
-                    <p>ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, PARTITION BY et frames de fenêtres.</p>
-                    <span class="chapter-tag">Avancé</span>
+            </a>
+            <a href="#ch8" class="toc-item">
+                <div class="toc-num">8</div>
+                <div class="toc-text">
+                    <h3>Fonctions de Fenetrage</h3>
+                    <p>ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, NTILE.</p>
+                    <span class="toc-tag advanced">Avance</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">9</div>
-                <div class="chapter-info">
+            </a>
+            <a href="#ch9" class="toc-item">
+                <div class="toc-num">9</div>
+                <div class="toc-text">
                     <h3>Index et Optimisation</h3>
-                    <p>Types d'index, EXPLAIN ANALYZE, stratégies d'optimisation et bonnes pratiques.</p>
-                    <span class="chapter-tag">Avancé</span>
+                    <p>B-tree, GIN, GiST, EXPLAIN ANALYZE et plans d'execution.</p>
+                    <span class="toc-tag advanced">Avance</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">10</div>
-                <div class="chapter-info">
+            </a>
+            <a href="#ch10" class="toc-item">
+                <div class="toc-num">10</div>
+                <div class="toc-text">
                     <h3>Transactions et Concurrence</h3>
-                    <p>BEGIN, COMMIT, ROLLBACK, SAVEPOINT, niveaux d'isolation et deadlocks.</p>
-                    <span class="chapter-tag">Avancé</span>
+                    <p>ACID, niveaux d'isolation, deadlocks et MVCC.</p>
+                    <span class="toc-tag advanced">Avance</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">11</div>
-                <div class="chapter-info">
+            </a>
+            <a href="#ch11" class="toc-item">
+                <div class="toc-num">11</div>
+                <div class="toc-text">
                     <h3>Vues, Fonctions et Triggers</h3>
-                    <p>CREATE VIEW, fonctions PL/pgSQL, triggers BEFORE/AFTER et vues matérialisées.</p>
-                    <span class="chapter-tag">Avancé</span>
+                    <p>CREATE VIEW, PL/pgSQL, triggers et vues materialisees.</p>
+                    <span class="toc-tag advanced">Avance</span>
                 </div>
-            </div>
-            <div class="chapter-item">
-                <div class="chapter-num">12</div>
-                <div class="chapter-info">
+            </a>
+            <a href="#ch12" class="toc-item">
+                <div class="toc-num">12</div>
+                <div class="toc-text">
                     <h3>Administration et Sauvegarde</h3>
-                    <p>pg_dump, pg_restore, réplication, monitoring, VACUUM et maintenance.</p>
-                    <span class="chapter-tag">Avancé</span>
+                    <p>pg_dump, replication, VACUUM, monitoring et securite.</p>
+                    <span class="toc-tag advanced">Avance</span>
                 </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     CHAPITRE 1 : Introduction aux Bases de Donnees
+     ==================================================== -->
+<section id="ch1" class="chapter">
+    <div class="container">
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">1</div>
+                Chapitre 1
+            </div>
+            <h2>Introduction aux Bases de Donnees Relationnelles</h2>
+            <p class="chapter-desc">Comprendre les fondements theoriques des bases de donnees relationnelles, decouvrir l'histoire de PostgreSQL et installer votre premier serveur de bases de donnees.</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>Qu'est-ce qu'une base de donnees relationnelle ?</h3>
+            <p>Une base de donnees relationnelle est un systeme de gestion de donnees qui organise l'information sous forme de <strong>tables</strong> (ou relations) composees de <strong>lignes</strong> (tuples) et de <strong>colonnes</strong> (attributs). Ce modele, propose par Edgar F. Codd en 1970 dans son article fondateur <em>"A Relational Model of Data for Large Shared Data Banks"</em>, repose sur la theorie des ensembles et le calcul des predicats.</p>
+            <p>Contrairement aux systemes de fichiers plats ou aux bases de donnees hierarchiques, le modele relationnel permet de representer les donnees de maniere structuree tout en etablissant des <strong>relations</strong> entre les differentes entites. Chaque table possede une cle primaire (PRIMARY KEY) qui identifie de maniere unique chaque enregistrement, et les tables peuvent etre liees entre elles par des cles etrangeres (FOREIGN KEY).</p>
+            <p>Les Systemes de Gestion de Bases de Donnees Relationnelles (SGBDR ou RDBMS en anglais) offrent un langage standardise pour interagir avec les donnees : le <strong>SQL</strong> (Structured Query Language). Ce langage declaratif permet de decrire <em>ce que</em> l'on veut obtenir plutot que <em>comment</em> l'obtenir, laissant au moteur de la base de donnees le soin d'optimiser l'execution.</p>
+
+            <h3>Pourquoi PostgreSQL ?</h3>
+            <p>PostgreSQL est un SGBDR open-source ne en 1986 a l'Universite de Californie a Berkeley, sous le nom de POSTGRES (Post-Ingres). Apres des decennies de developpement communautaire, il est aujourd'hui considere comme le SGBD open-source le plus avance au monde. Voici ses atouts majeurs :</p>
+            <ul>
+                <li><strong>Conformite aux standards SQL</strong> : PostgreSQL implemente la grande majorite du standard SQL:2016 et supporte des fonctionnalites avancees comme les CTE recursifs, les fonctions de fenetrage et les requetes laterales.</li>
+                <li><strong>Extensibilite</strong> : vous pouvez creer vos propres types de donnees, operateurs, fonctions d'agregation et meme des methodes d'acces aux index.</li>
+                <li><strong>Fiabilite et integrite</strong> : conformite ACID complete, controle de concurrence multi-version (MVCC), journalisation WAL (Write-Ahead Logging).</li>
+                <li><strong>Performance</strong> : optimiseur de requetes sophistique, parallelisation des requetes, partitionnement de tables, et un systeme d'indexation riche (B-tree, Hash, GIN, GiST, SP-GiST, BRIN).</li>
+                <li><strong>Ecosysteme riche</strong> : extensions comme PostGIS (donnees geographiques), TimescaleDB (series temporelles), pg_trgm (recherche floue), et bien d'autres.</li>
+            </ul>
+
+            <h3>Les concepts fondamentaux</h3>
+            <p>Avant de plonger dans le SQL, il est essentiel de maitriser le vocabulaire des bases de donnees relationnelles. Voici les concepts cles que vous retrouverez tout au long de ce cours :</p>
+            <p><strong>Schema</strong> : un espace de noms logique qui contient des tables, des vues, des fonctions et d'autres objets. Le schema par defaut est <code>public</code>. Les schemas permettent d'organiser les objets et de gerer les permissions de maniere granulaire.</p>
+            <p><strong>Table (Relation)</strong> : la structure de base qui stocke les donnees sous forme de lignes et de colonnes. Chaque colonne a un type de donnees defini et peut avoir des contraintes.</p>
+            <p><strong>Cle primaire (PRIMARY KEY)</strong> : une colonne ou un ensemble de colonnes qui identifie de maniere unique chaque ligne d'une table. Elle implique automatiquement NOT NULL et UNIQUE.</p>
+            <p><strong>Cle etrangere (FOREIGN KEY)</strong> : une contrainte qui etablit un lien referentiel entre deux tables, garantissant l'integrite des donnees associees.</p>
+            <p><strong>Index</strong> : une structure de donnees auxiliaire qui accelere la recherche de lignes dans une table, au prix d'un espace de stockage supplementaire et d'un cout en ecriture.</p>
+
+            <h3>Installer PostgreSQL</h3>
+            <p>PostgreSQL est disponible sur tous les systemes d'exploitation majeurs. Voici les commandes d'installation pour les plateformes les plus courantes :</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>Terminal -- Installation</span>
+                </div>
+                <div class="code-body"><code><span class="cm"># Ubuntu / Debian</span>
+<span class="kw">sudo</span> apt update
+<span class="kw">sudo</span> apt install postgresql postgresql-client
+
+<span class="cm"># Fedora / RHEL</span>
+<span class="kw">sudo</span> dnf install postgresql-server postgresql
+<span class="kw">sudo</span> postgresql-setup --initdb
+<span class="kw">sudo</span> systemctl start postgresql
+
+<span class="cm"># macOS avec Homebrew</span>
+<span class="kw">brew</span> install postgresql@16
+<span class="kw">brew</span> services start postgresql@16
+
+<span class="cm"># Arch Linux</span>
+<span class="kw">sudo</span> pacman -S postgresql
+<span class="kw">sudo</span> -u postgres initdb -D /var/lib/postgres/data
+<span class="kw">sudo</span> systemctl start postgresql</code></div>
+            </div>
+
+            <p>Apres l'installation, connectez-vous a PostgreSQL avec le client en ligne de commande <code>psql</code> :</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>Terminal -- Premiere connexion</span>
+                </div>
+                <div class="code-body"><code><span class="cm"># Se connecter en tant qu'utilisateur postgres</span>
+<span class="kw">sudo</span> -u postgres psql
+
+<span class="cm"># Creer un utilisateur et une base de donnees</span>
+<span class="kw">CREATE USER</span> youssef <span class="kw">WITH PASSWORD</span> <span class="str">'mon_mot_de_passe'</span>;
+<span class="kw">CREATE DATABASE</span> cours_pg <span class="kw">OWNER</span> youssef;
+
+<span class="cm"># Se connecter a la nouvelle base</span>
+\c cours_pg
+
+<span class="cm"># Verifier la version</span>
+<span class="kw">SELECT</span> version();</code></div>
+            </div>
+
+            <div class="tip-box tip">
+                <h4>Conseil : Environnement de developpement</h4>
+                <p>Pour un confort de developpement optimal, installez egalement un outil graphique comme <strong>pgAdmin 4</strong> (gratuit), <strong>DBeaver</strong> (open-source) ou <strong>DataGrip</strong> (JetBrains). Ces outils offrent une visualisation intuitive des schemas, l'autocompletion SQL et des outils d'administration graphiques.</p>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 1</h4>
+                <ol>
+                    <li>Installez PostgreSQL sur votre machine et verifiez la version avec <code>SELECT version();</code></li>
+                    <li>Creez un utilisateur <code>etudiant</code> avec un mot de passe de votre choix.</li>
+                    <li>Creez une base de donnees <code>exercices_pg</code> appartenant a l'utilisateur <code>etudiant</code>.</li>
+                    <li>Connectez-vous a cette base et listez les schemas existants avec <code>\dn</code>.</li>
+                </ol>
             </div>
         </div>
     </div>
 </section>
 
-<section id="pratique">
+<!-- ====================================================
+     CHAPITRE 2 : Creer et Gerer des Tables
+     ==================================================== -->
+<section id="ch2" class="chapter">
     <div class="container">
-        <div class="section-title">
-            <h2>Exemples Pratiques</h2>
-            <p>Du SQL concret que vous pouvez exécuter immédiatement.</p>
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">2</div>
+                Chapitre 2
+            </div>
+            <h2>Creer et Gerer des Tables</h2>
+            <p class="chapter-desc">Maitrisez la commande CREATE TABLE, les types de donnees PostgreSQL, les contraintes d'integrite et la modification de tables existantes avec ALTER TABLE.</p>
         </div>
-        <div class="grid grid-2">
+
+        <div class="chapter-content">
+            <h3>La commande CREATE TABLE</h3>
+            <p>La creation d'une table est l'operation fondamentale de la definition de donnees (DDL -- Data Definition Language). En PostgreSQL, une table est definie par son nom, ses colonnes (chacune avec un type et des contraintes optionnelles) et des contraintes au niveau de la table.</p>
+            <p>Chaque colonne doit avoir un <strong>type de donnees</strong> qui determine la nature des valeurs qu'elle peut contenir. PostgreSQL offre une gamme de types tres riche, bien au-dela de ce que proposent la plupart des autres SGBDR.</p>
+
             <div class="code-block">
-                <code>
-<span class="cm">-- Créer une table avec contraintes</span><br>
-<span class="kw">CREATE TABLE</span> etudiants (<br>
-&nbsp;&nbsp;id <span class="fn">SERIAL</span> <span class="kw">PRIMARY KEY</span>,<br>
-&nbsp;&nbsp;nom <span class="fn">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>,<br>
-&nbsp;&nbsp;email <span class="fn">VARCHAR</span>(<span class="num">255</span>) <span class="kw">UNIQUE</span>,<br>
-&nbsp;&nbsp;date_inscription <span class="fn">DATE</span> <span class="kw">DEFAULT</span> <span class="fn">CURRENT_DATE</span>,<br>
-&nbsp;&nbsp;moyenne <span class="fn">NUMERIC</span>(<span class="num">4</span>,<span class="num">2</span>) <span class="kw">CHECK</span> (moyenne >= <span class="num">0</span>)<br>
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Creation de tables</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Table des etudiants avec diverses contraintes</span>
+<span class="kw">CREATE TABLE</span> etudiants (
+    id            <span class="type">SERIAL</span>        <span class="kw">PRIMARY KEY</span>,
+    matricule     <span class="type">VARCHAR(20)</span>   <span class="kw">UNIQUE NOT NULL</span>,
+    nom           <span class="type">VARCHAR(100)</span>  <span class="kw">NOT NULL</span>,
+    prenom        <span class="type">VARCHAR(100)</span>  <span class="kw">NOT NULL</span>,
+    email         <span class="type">VARCHAR(255)</span>  <span class="kw">UNIQUE</span>,
+    date_naissance <span class="type">DATE</span>,
+    date_inscription <span class="type">TIMESTAMP</span>  <span class="kw">DEFAULT</span> <span class="fn">CURRENT_TIMESTAMP</span>,
+    moyenne       <span class="type">NUMERIC(4,2)</span>  <span class="kw">CHECK</span> (moyenne <span class="op">&gt;=</span> <span class="num">0</span> <span class="kw">AND</span> moyenne <span class="op">&lt;=</span> <span class="num">20</span>),
+    actif         <span class="type">BOOLEAN</span>       <span class="kw">DEFAULT</span> <span class="num">TRUE</span>
 );
-                </code>
+
+<span class="cm">-- Table des matieres</span>
+<span class="kw">CREATE TABLE</span> matieres (
+    id            <span class="type">SERIAL</span>        <span class="kw">PRIMARY KEY</span>,
+    code          <span class="type">VARCHAR(10)</span>   <span class="kw">UNIQUE NOT NULL</span>,
+    nom           <span class="type">VARCHAR(200)</span>  <span class="kw">NOT NULL</span>,
+    coefficient   <span class="type">SMALLINT</span>      <span class="kw">CHECK</span> (coefficient <span class="op">&gt;</span> <span class="num">0</span>),
+    enseignant_id <span class="type">INTEGER</span>       <span class="kw">REFERENCES</span> enseignants(id)
+);
+
+<span class="cm">-- Table de liaison : inscriptions</span>
+<span class="kw">CREATE TABLE</span> inscriptions (
+    etudiant_id   <span class="type">INTEGER</span>  <span class="kw">REFERENCES</span> etudiants(id) <span class="kw">ON DELETE CASCADE</span>,
+    matiere_id    <span class="type">INTEGER</span>  <span class="kw">REFERENCES</span> matieres(id) <span class="kw">ON DELETE CASCADE</span>,
+    date_inscription <span class="type">DATE</span> <span class="kw">DEFAULT</span> <span class="fn">CURRENT_DATE</span>,
+    <span class="kw">PRIMARY KEY</span> (etudiant_id, matiere_id)
+);</code></div>
             </div>
+
+            <h3>Les types de donnees essentiels</h3>
+            <p>PostgreSQL propose une richesse de types inegalee. Voici les plus utilises :</p>
+            <p><strong>Types numeriques</strong> : <code>SMALLINT</code> (2 octets, -32768 a 32767), <code>INTEGER</code> (4 octets), <code>BIGINT</code> (8 octets), <code>NUMERIC(precision, echelle)</code> pour les calculs exacts (finance), <code>REAL</code> et <code>DOUBLE PRECISION</code> pour les calculs approches. Les types <code>SERIAL</code>, <code>BIGSERIAL</code> sont des entiers auto-incrementes.</p>
+            <p><strong>Types texte</strong> : <code>CHAR(n)</code> pour une longueur fixe, <code>VARCHAR(n)</code> pour une longueur variable avec limite, et <code>TEXT</code> pour du texte sans limite de taille. En pratique, PostgreSQL stocke <code>VARCHAR</code> et <code>TEXT</code> de la meme maniere en interne -- la seule difference est la contrainte de longueur.</p>
+            <p><strong>Types date/heure</strong> : <code>DATE</code> (date seule), <code>TIME</code> (heure seule), <code>TIMESTAMP</code> (date et heure), <code>TIMESTAMPTZ</code> (avec fuseau horaire -- recommande), <code>INTERVAL</code> (duree). Utilisez toujours <code>TIMESTAMPTZ</code> pour les horodatages afin d'eviter les problemes de fuseaux horaires.</p>
+            <p><strong>Types speciaux a PostgreSQL</strong> : <code>UUID</code> (identifiants universels), <code>JSONB</code> (JSON binaire indexable), <code>ARRAY</code> (tableaux), <code>INET</code>/<code>CIDR</code> (adresses reseau), <code>TSVECTOR</code> (recherche plein texte).</p>
+
+            <h3>Les contraintes d'integrite</h3>
+            <p>Les contraintes garantissent la <strong>qualite et la coherence</strong> des donnees. Elles sont essentielles dans toute conception de base de donnees serieuse. PostgreSQL supporte toutes les contraintes du standard SQL :</p>
+            <ul>
+                <li><strong>NOT NULL</strong> : la colonne ne peut pas contenir de valeur NULL.</li>
+                <li><strong>UNIQUE</strong> : toutes les valeurs de la colonne doivent etre distinctes (les NULLs sont autorises et consideres comme distincts).</li>
+                <li><strong>PRIMARY KEY</strong> : combine NOT NULL et UNIQUE. Chaque table devrait avoir une cle primaire.</li>
+                <li><strong>FOREIGN KEY (REFERENCES)</strong> : la valeur doit exister dans la colonne referencee d'une autre table. Les actions <code>ON DELETE</code> et <code>ON UPDATE</code> definissent le comportement en cas de modification de la ligne referencee (CASCADE, SET NULL, SET DEFAULT, RESTRICT).</li>
+                <li><strong>CHECK</strong> : verifie qu'une expression booleenne est vraie pour chaque ligne.</li>
+                <li><strong>EXCLUDE</strong> : specifique a PostgreSQL, permet d'interdire les chevauchements (utile pour les plages de dates ou les reservations).</li>
+            </ul>
+
+            <h3>Modifier une table avec ALTER TABLE</h3>
+            <p>Les schemas evoluent avec les besoins metier. ALTER TABLE permet de modifier la structure d'une table existante sans perdre les donnees. Cette commande est un outil quotidien du developpeur et de l'administrateur de bases de donnees.</p>
+
             <div class="code-block">
-                <code>
-<span class="cm">-- Fenêtrage : classement par note</span><br>
-<span class="kw">SELECT</span><br>
-&nbsp;&nbsp;nom,<br>
-&nbsp;&nbsp;matiere,<br>
-&nbsp;&nbsp;note,<br>
-&nbsp;&nbsp;<span class="fn">RANK</span>() <span class="kw">OVER</span> (<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">PARTITION BY</span> matiere<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">ORDER BY</span> note <span class="kw">DESC</span><br>
-&nbsp;&nbsp;) <span class="kw">AS</span> classement<br>
-<span class="kw">FROM</span> notes;
-                </code>
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- ALTER TABLE</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Ajouter une colonne</span>
+<span class="kw">ALTER TABLE</span> etudiants
+<span class="kw">ADD COLUMN</span> telephone <span class="type">VARCHAR(20)</span>;
+
+<span class="cm">-- Ajouter une colonne avec contrainte et valeur par defaut</span>
+<span class="kw">ALTER TABLE</span> etudiants
+<span class="kw">ADD COLUMN</span> pays <span class="type">VARCHAR(60)</span> <span class="kw">DEFAULT</span> <span class="str">'France'</span> <span class="kw">NOT NULL</span>;
+
+<span class="cm">-- Modifier le type d'une colonne</span>
+<span class="kw">ALTER TABLE</span> etudiants
+<span class="kw">ALTER COLUMN</span> telephone <span class="kw">TYPE</span> <span class="type">VARCHAR(30)</span>;
+
+<span class="cm">-- Ajouter une contrainte CHECK</span>
+<span class="kw">ALTER TABLE</span> etudiants
+<span class="kw">ADD CONSTRAINT</span> chk_email_format
+<span class="kw">CHECK</span> (email <span class="op">~</span> <span class="str">'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'</span>);
+
+<span class="cm">-- Renommer une colonne</span>
+<span class="kw">ALTER TABLE</span> etudiants
+<span class="kw">RENAME COLUMN</span> moyenne <span class="kw">TO</span> note_moyenne;
+
+<span class="cm">-- Supprimer une colonne</span>
+<span class="kw">ALTER TABLE</span> etudiants
+<span class="kw">DROP COLUMN IF EXISTS</span> telephone;
+
+<span class="cm">-- Supprimer une table</span>
+<span class="kw">DROP TABLE IF EXISTS</span> inscriptions <span class="kw">CASCADE</span>;</code></div>
             </div>
-            <div class="code-block">
-                <code>
-<span class="cm">-- CTE récursif : hiérarchie</span><br>
-<span class="kw">WITH RECURSIVE</span> arbre <span class="kw">AS</span> (<br>
-&nbsp;&nbsp;<span class="kw">SELECT</span> id, nom, parent_id, <span class="num">1</span> <span class="kw">AS</span> niveau<br>
-&nbsp;&nbsp;<span class="kw">FROM</span> categories<br>
-&nbsp;&nbsp;<span class="kw">WHERE</span> parent_id <span class="kw">IS NULL</span><br>
-&nbsp;&nbsp;<span class="kw">UNION ALL</span><br>
-&nbsp;&nbsp;<span class="kw">SELECT</span> c.id, c.nom, c.parent_id, a.niveau + <span class="num">1</span><br>
-&nbsp;&nbsp;<span class="kw">FROM</span> categories c<br>
-&nbsp;&nbsp;<span class="kw">JOIN</span> arbre a <span class="kw">ON</span> c.parent_id = a.id<br>
-)<br>
-<span class="kw">SELECT</span> * <span class="kw">FROM</span> arbre;
-                </code>
+
+            <div class="tip-box best-practice">
+                <h4>Bonnes pratiques pour la conception de tables</h4>
+                <ul>
+                    <li>Utilisez toujours une <strong>cle primaire</strong>, de preference un SERIAL ou un UUID.</li>
+                    <li>Nommez vos tables au <strong>pluriel en snake_case</strong> (ex: <code>commandes_clients</code>).</li>
+                    <li>Ajoutez des colonnes <code>created_at TIMESTAMPTZ DEFAULT NOW()</code> et <code>updated_at TIMESTAMPTZ</code> pour la tracabilite.</li>
+                    <li>Privilegiez <code>TIMESTAMPTZ</code> a <code>TIMESTAMP</code> pour toute colonne temporelle.</li>
+                    <li>Utilisez <code>TEXT</code> plutot que <code>VARCHAR(n)</code> sauf si la limite de longueur a une signification metier reelle.</li>
+                    <li>Definissez les contraintes <code>ON DELETE</code> explicitement sur toutes les cles etrangeres.</li>
+                </ul>
             </div>
-            <div class="code-block">
-                <code>
-<span class="cm">-- Index et plan d'exécution</span><br>
-<span class="kw">CREATE INDEX</span> idx_etudiants_nom<br>
-&nbsp;&nbsp;<span class="kw">ON</span> etudiants <span class="kw">USING</span> <span class="fn">btree</span> (nom);<br><br>
-<span class="kw">EXPLAIN ANALYZE</span><br>
-<span class="kw">SELECT</span> *<br>
-<span class="kw">FROM</span> etudiants<br>
-<span class="kw">WHERE</span> nom <span class="kw">LIKE</span> <span class="str">'Mar%'</span><br>
-<span class="kw">ORDER BY</span> date_inscription <span class="kw">DESC</span>;
-                </code>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 2</h4>
+                <ol>
+                    <li>Creez une table <code>produits</code> avec les colonnes : id (cle primaire auto-incrementee), nom (texte, obligatoire), description (texte libre), prix (numerique a 2 decimales, positif), stock (entier, minimum 0), categorie_id (cle etrangere), date_creation (horodatage avec fuseau, defaut NOW()).</li>
+                    <li>Creez une table <code>categories</code> avec id, nom (unique, obligatoire) et description.</li>
+                    <li>Ajoutez une colonne <code>poids_kg</code> de type NUMERIC(6,3) a la table <code>produits</code>.</li>
+                    <li>Ajoutez une contrainte CHECK pour que le prix soit inferieur a 99999.99.</li>
+                    <li>Renommez la colonne <code>stock</code> en <code>quantite_stock</code>.</li>
+                </ol>
             </div>
         </div>
     </div>
 </section>
 
-<section id="commencer">
+<!-- ====================================================
+     CHAPITRE 3 : CRUD -- Manipuler les Donnees
+     ==================================================== -->
+<section id="ch3" class="chapter">
     <div class="container">
-        <div class="cta">
-            <h2>Prêt à Maîtriser PostgreSQL ?</h2>
-            <p>Commencez dès aujourd'hui avec le chapitre 1 — c'est gratuit et en français.</p>
-            <a href="#chapitres" class="btn btn-primary">Commencer le Cours</a>
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">3</div>
+                Chapitre 3
+            </div>
+            <h2>CRUD -- Manipuler les Donnees</h2>
+            <p class="chapter-desc">Maitrisez les quatre operations fondamentales sur les donnees : l'insertion (INSERT), la lecture (SELECT), la mise a jour (UPDATE) et la suppression (DELETE).</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>INSERT -- Inserer des donnees</h3>
+            <p>La commande INSERT permet d'ajouter de nouvelles lignes dans une table. C'est l'operation de <strong>creation</strong> du paradigme CRUD. PostgreSQL offre plusieurs syntaxes, de l'insertion simple a l'insertion massive, en passant par l'upsert (INSERT ... ON CONFLICT).</p>
+            <p>Il est fortement recommande de toujours specifier les noms des colonnes dans un INSERT, meme si vous remplissez toutes les colonnes. Cela rend le code plus lisible, plus robuste face aux evolutions du schema, et evite les erreurs si l'ordre des colonnes change.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- INSERT</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Insertion simple avec colonnes explicites</span>
+<span class="kw">INSERT INTO</span> etudiants (matricule, nom, prenom, email, date_naissance)
+<span class="kw">VALUES</span> (<span class="str">'ETU-2026-001'</span>, <span class="str">'Dupont'</span>, <span class="str">'Marie'</span>,
+        <span class="str">'marie.dupont@univ.fr'</span>, <span class="str">'2002-03-15'</span>);
+
+<span class="cm">-- Insertion multiple (batch insert)</span>
+<span class="kw">INSERT INTO</span> etudiants (matricule, nom, prenom, email, date_naissance)
+<span class="kw">VALUES</span>
+    (<span class="str">'ETU-2026-002'</span>, <span class="str">'Martin'</span>,   <span class="str">'Lucas'</span>,   <span class="str">'lucas.martin@univ.fr'</span>,   <span class="str">'2001-07-22'</span>),
+    (<span class="str">'ETU-2026-003'</span>, <span class="str">'Bernard'</span>,  <span class="str">'Sophie'</span>,  <span class="str">'sophie.bernard@univ.fr'</span>,  <span class="str">'2003-01-10'</span>),
+    (<span class="str">'ETU-2026-004'</span>, <span class="str">'Petit'</span>,    <span class="str">'Antoine'</span>, <span class="str">'antoine.petit@univ.fr'</span>,   <span class="str">'2002-11-05'</span>),
+    (<span class="str">'ETU-2026-005'</span>, <span class="str">'Moreau'</span>,   <span class="str">'Camille'</span>, <span class="str">'camille.moreau@univ.fr'</span>,  <span class="str">'2001-09-18'</span>);
+
+<span class="cm">-- INSERT avec RETURNING pour recuperer les valeurs generees</span>
+<span class="kw">INSERT INTO</span> etudiants (matricule, nom, prenom, email)
+<span class="kw">VALUES</span> (<span class="str">'ETU-2026-006'</span>, <span class="str">'Lefebvre'</span>, <span class="str">'Julien'</span>, <span class="str">'julien.l@univ.fr'</span>)
+<span class="kw">RETURNING</span> id, matricule, date_inscription;
+
+<span class="cm">-- UPSERT : inserer ou mettre a jour en cas de conflit</span>
+<span class="kw">INSERT INTO</span> etudiants (matricule, nom, prenom, email)
+<span class="kw">VALUES</span> (<span class="str">'ETU-2026-001'</span>, <span class="str">'Dupont'</span>, <span class="str">'Marie'</span>, <span class="str">'marie.new@univ.fr'</span>)
+<span class="kw">ON CONFLICT</span> (matricule)
+<span class="kw">DO UPDATE SET</span>
+    email = EXCLUDED.email,
+    date_inscription = <span class="fn">CURRENT_TIMESTAMP</span>;</code></div>
+            </div>
+
+            <h3>SELECT -- Lire les donnees</h3>
+            <p>SELECT est sans doute la commande SQL la plus utilisee. Elle permet de recuperer des donnees d'une ou plusieurs tables. Sa syntaxe est riche et flexible, allant de la simple lecture de toutes les colonnes a des requetes complexes avec calculs, alias et transformations.</p>
+            <p>L'ordre d'evaluation logique d'un SELECT est different de l'ordre syntaxique. Le moteur evalue d'abord FROM (source), puis WHERE (filtrage), GROUP BY (regroupement), HAVING (filtre sur groupes), SELECT (projection), ORDER BY (tri), et enfin LIMIT/OFFSET (pagination).</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- SELECT</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Selectionner toutes les colonnes</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants;
+
+<span class="cm">-- Selectionner des colonnes specifiques avec alias</span>
+<span class="kw">SELECT</span>
+    nom       <span class="kw">AS</span> nom_famille,
+    prenom    <span class="kw">AS</span> prenom_usuel,
+    email     <span class="kw">AS</span> adresse_email
+<span class="kw">FROM</span> etudiants;
+
+<span class="cm">-- Colonnes calculees et fonctions</span>
+<span class="kw">SELECT</span>
+    nom <span class="op">||</span> <span class="str">' '</span> <span class="op">||</span> prenom  <span class="kw">AS</span> nom_complet,
+    <span class="fn">EXTRACT</span>(<span class="kw">YEAR FROM</span> <span class="fn">AGE</span>(date_naissance)) <span class="kw">AS</span> age,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN</span> note_moyenne <span class="op">&gt;=</span> <span class="num">16</span> <span class="kw">THEN</span> <span class="str">'Tres bien'</span>
+        <span class="kw">WHEN</span> note_moyenne <span class="op">&gt;=</span> <span class="num">14</span> <span class="kw">THEN</span> <span class="str">'Bien'</span>
+        <span class="kw">WHEN</span> note_moyenne <span class="op">&gt;=</span> <span class="num">12</span> <span class="kw">THEN</span> <span class="str">'Assez bien'</span>
+        <span class="kw">WHEN</span> note_moyenne <span class="op">&gt;=</span> <span class="num">10</span> <span class="kw">THEN</span> <span class="str">'Passable'</span>
+        <span class="kw">ELSE</span> <span class="str">'Insuffisant'</span>
+    <span class="kw">END</span> <span class="kw">AS</span> mention
+<span class="kw">FROM</span> etudiants
+<span class="kw">WHERE</span> actif = <span class="num">TRUE</span>;
+
+<span class="cm">-- DISTINCT pour eliminer les doublons</span>
+<span class="kw">SELECT DISTINCT</span> pays <span class="kw">FROM</span> etudiants <span class="kw">ORDER BY</span> pays;</code></div>
+            </div>
+
+            <h3>UPDATE -- Mettre a jour les donnees</h3>
+            <p>La commande UPDATE modifie des lignes existantes dans une table. Elle est generalement utilisee avec une clause WHERE pour cibler des lignes specifiques. <strong>Attention</strong> : un UPDATE sans WHERE modifie toutes les lignes de la table -- une erreur classique mais potentiellement desastreuse.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- UPDATE</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Mise a jour simple</span>
+<span class="kw">UPDATE</span> etudiants
+<span class="kw">SET</span> email = <span class="str">'nouveau.email@univ.fr'</span>
+<span class="kw">WHERE</span> id = <span class="num">1</span>;
+
+<span class="cm">-- Mise a jour de plusieurs colonnes</span>
+<span class="kw">UPDATE</span> etudiants
+<span class="kw">SET</span>
+    note_moyenne = <span class="num">15.5</span>,
+    actif = <span class="num">TRUE</span>
+<span class="kw">WHERE</span> matricule = <span class="str">'ETU-2026-003'</span>;
+
+<span class="cm">-- Mise a jour calculee</span>
+<span class="kw">UPDATE</span> produits
+<span class="kw">SET</span> prix = prix <span class="op">*</span> <span class="num">1.05</span>  <span class="cm">-- augmentation de 5%</span>
+<span class="kw">WHERE</span> categorie_id = <span class="num">3</span>;
+
+<span class="cm">-- UPDATE avec RETURNING</span>
+<span class="kw">UPDATE</span> etudiants
+<span class="kw">SET</span> note_moyenne = <span class="num">18.0</span>
+<span class="kw">WHERE</span> matricule = <span class="str">'ETU-2026-001'</span>
+<span class="kw">RETURNING</span> nom, prenom, note_moyenne;
+
+<span class="cm">-- UPDATE avec sous-requete</span>
+<span class="kw">UPDATE</span> etudiants e
+<span class="kw">SET</span> note_moyenne = (
+    <span class="kw">SELECT</span> <span class="fn">AVG</span>(note)
+    <span class="kw">FROM</span> notes n
+    <span class="kw">WHERE</span> n.etudiant_id = e.id
+);</code></div>
+            </div>
+
+            <h3>DELETE -- Supprimer des donnees</h3>
+            <p>DELETE retire des lignes d'une table. Comme pour UPDATE, utilisez toujours une clause WHERE pour eviter de vider la table entiere. Pour des suppressions massives, <code>TRUNCATE</code> est beaucoup plus rapide car il ne genere pas de journalisation ligne par ligne.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- DELETE et TRUNCATE</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Supprimer des lignes specifiques</span>
+<span class="kw">DELETE FROM</span> etudiants
+<span class="kw">WHERE</span> actif = <span class="num">FALSE</span>
+  <span class="kw">AND</span> date_inscription <span class="op">&lt;</span> <span class="str">'2024-01-01'</span>;
+
+<span class="cm">-- Supprimer avec RETURNING pour voir ce qui a ete supprime</span>
+<span class="kw">DELETE FROM</span> etudiants
+<span class="kw">WHERE</span> id = <span class="num">42</span>
+<span class="kw">RETURNING</span> *;
+
+<span class="cm">-- Vider completement une table (rapide, non journalise)</span>
+<span class="kw">TRUNCATE TABLE</span> logs_connexion;
+
+<span class="cm">-- Vider avec reinitialisation du compteur SERIAL</span>
+<span class="kw">TRUNCATE TABLE</span> logs_connexion <span class="kw">RESTART IDENTITY</span>;</code></div>
+            </div>
+
+            <div class="tip-box warning">
+                <h4>Attention : Suppression sans WHERE</h4>
+                <p>Une commande <code>DELETE FROM ma_table;</code> sans clause WHERE supprimera <strong>toutes les lignes</strong> de la table. Testez toujours vos conditions de filtrage avec un SELECT avant d'executer un DELETE ou un UPDATE. En production, effectuez ces operations dans une transaction pour pouvoir annuler en cas d'erreur.</p>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 3</h4>
+                <ol>
+                    <li>Inserez 5 produits dans la table <code>produits</code> avec des prix et stocks differents.</li>
+                    <li>Selectionnez tous les produits en affichant une colonne calculee <code>valeur_stock</code> (prix x quantite_stock).</li>
+                    <li>Augmentez le prix de tous les produits de la categorie "Electronique" de 10%.</li>
+                    <li>Supprimez les produits dont le stock est a zero et affichez les produits supprimes avec RETURNING.</li>
+                    <li>Utilisez INSERT ... ON CONFLICT pour ajouter un produit, et mettre a jour son prix s'il existe deja (conflit sur le nom).</li>
+                </ol>
+            </div>
         </div>
     </div>
 </section>
 
+<!-- ====================================================
+     CHAPITRE 4 : Filtrage et Tri
+     ==================================================== -->
+<section id="ch4" class="chapter">
+    <div class="container">
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">4</div>
+                Chapitre 4
+            </div>
+            <h2>Filtrage et Tri</h2>
+            <p class="chapter-desc">Apprenez a filtrer precisement vos resultats avec WHERE et ses operateurs, a trier avec ORDER BY, et a paginer avec LIMIT et OFFSET.</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>La clause WHERE et les operateurs de comparaison</h3>
+            <p>La clause WHERE est le principal outil de filtrage en SQL. Elle s'applique ligne par ligne avant toute agregation ou projection. PostgreSQL supporte tous les operateurs de comparaison standard et en ajoute plusieurs specifiques.</p>
+            <p>Les operateurs de comparaison de base sont : <code>=</code> (egalite), <code>&lt;&gt;</code> ou <code>!=</code> (inegalite), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. PostgreSQL ajoute des operateurs puissants comme <code>~</code> (regex POSIX), <code>~~</code> (equivalent de LIKE) et <code>@&gt;</code> (contient, pour les tableaux et JSONB).</p>
+            <p>Une particularite importante du SQL est le traitement des valeurs <strong>NULL</strong>. NULL represente l'absence de valeur, et toute comparaison avec NULL donne NULL (ni TRUE ni FALSE). Pour tester NULL, utilisez <code>IS NULL</code> ou <code>IS NOT NULL</code>, jamais <code>= NULL</code>.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Operateurs WHERE</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Comparaisons simples</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants <span class="kw">WHERE</span> note_moyenne <span class="op">&gt;=</span> <span class="num">14</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants <span class="kw">WHERE</span> pays <span class="op">&lt;&gt;</span> <span class="str">'France'</span>;
+
+<span class="cm">-- Operateurs logiques : AND, OR, NOT</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants
+<span class="kw">WHERE</span> note_moyenne <span class="op">&gt;=</span> <span class="num">12</span>
+  <span class="kw">AND</span> actif = <span class="num">TRUE</span>
+  <span class="kw">AND</span> pays <span class="kw">IN</span> (<span class="str">'France'</span>, <span class="str">'Belgique'</span>, <span class="str">'Suisse'</span>);
+
+<span class="cm">-- BETWEEN pour les plages de valeurs</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> produits
+<span class="kw">WHERE</span> prix <span class="kw">BETWEEN</span> <span class="num">10.00</span> <span class="kw">AND</span> <span class="num">50.00</span>;
+
+<span class="cm">-- BETWEEN avec des dates</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants
+<span class="kw">WHERE</span> date_inscription <span class="kw">BETWEEN</span> <span class="str">'2025-09-01'</span> <span class="kw">AND</span> <span class="str">'2025-12-31'</span>;
+
+<span class="cm">-- IN pour une liste de valeurs</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> matieres
+<span class="kw">WHERE</span> code <span class="kw">IN</span> (<span class="str">'MATH101'</span>, <span class="str">'INFO201'</span>, <span class="str">'PHYS301'</span>);
+
+<span class="cm">-- IS NULL / IS NOT NULL</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants <span class="kw">WHERE</span> email <span class="kw">IS NULL</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants <span class="kw">WHERE</span> note_moyenne <span class="kw">IS NOT NULL</span>;</code></div>
+            </div>
+
+            <h3>LIKE et les expressions regulieres</h3>
+            <p>L'operateur LIKE permet de rechercher des motifs dans les chaines de caracteres. Le caractere <code>%</code> represente zero ou plusieurs caracteres quelconques, et <code>_</code> represente exactement un caractere. <code>ILIKE</code> est la version insensible a la casse, specifique a PostgreSQL.</p>
+            <p>Pour des recherches plus sophistiquees, PostgreSQL supporte les expressions regulieres POSIX avec l'operateur <code>~</code> (sensible a la casse) et <code>~*</code> (insensible a la casse). C'est un atout majeur de PostgreSQL par rapport a d'autres SGBD.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- LIKE et Regex</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- LIKE : recherche de motifs</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants <span class="kw">WHERE</span> nom <span class="kw">LIKE</span> <span class="str">'Dup%'</span>;       <span class="cm">-- commence par "Dup"</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants <span class="kw">WHERE</span> nom <span class="kw">LIKE</span> <span class="str">'%and'</span>;       <span class="cm">-- se termine par "and"</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants <span class="kw">WHERE</span> nom <span class="kw">LIKE</span> <span class="str">'__r%'</span>;       <span class="cm">-- 3e lettre = "r"</span>
+
+<span class="cm">-- ILIKE : insensible a la casse (specifique PostgreSQL)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants <span class="kw">WHERE</span> nom <span class="kw">ILIKE</span> <span class="str">'%dupont%'</span>;
+
+<span class="cm">-- Expressions regulieres POSIX</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants
+<span class="kw">WHERE</span> email <span class="op">~</span> <span class="str">'^[a-z]+\.[a-z]+@univ\.fr$'</span>;
+
+<span class="cm">-- Regex insensible a la casse</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants
+<span class="kw">WHERE</span> nom <span class="op">~*</span> <span class="str">'^(du|le|de)'</span>;</code></div>
+            </div>
+
+            <h3>ORDER BY, LIMIT et OFFSET</h3>
+            <p>ORDER BY definit l'ordre de presentation des resultats. Vous pouvez trier par une ou plusieurs colonnes, en ordre ascendant (ASC, par defaut) ou descendant (DESC). PostgreSQL offre aussi <code>NULLS FIRST</code> et <code>NULLS LAST</code> pour controler le placement des valeurs NULL dans le tri.</p>
+            <p>LIMIT restreint le nombre de lignes retournees, et OFFSET permet de sauter un nombre donne de lignes. Ces deux clauses sont essentielles pour la <strong>pagination</strong>, mais attention aux performances : OFFSET eleve implique que le moteur doit scanner toutes les lignes sautees.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Tri et pagination</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Tri simple</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants <span class="kw">ORDER BY</span> nom <span class="kw">ASC</span>;
+
+<span class="cm">-- Tri multi-colonnes</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants
+<span class="kw">ORDER BY</span> note_moyenne <span class="kw">DESC</span>, nom <span class="kw">ASC</span>;
+
+<span class="cm">-- Gestion des NULLs dans le tri</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants
+<span class="kw">ORDER BY</span> note_moyenne <span class="kw">DESC NULLS LAST</span>;
+
+<span class="cm">-- Pagination : page 1 (les 10 premiers)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> produits
+<span class="kw">ORDER BY</span> date_creation <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">10</span> <span class="kw">OFFSET</span> <span class="num">0</span>;
+
+<span class="cm">-- Pagination : page 3 (elements 21 a 30)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> produits
+<span class="kw">ORDER BY</span> date_creation <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">10</span> <span class="kw">OFFSET</span> <span class="num">20</span>;
+
+<span class="cm">-- Syntaxe standard SQL (FETCH FIRST)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> produits
+<span class="kw">ORDER BY</span> prix <span class="kw">DESC</span>
+<span class="kw">FETCH FIRST</span> <span class="num">5</span> <span class="kw">ROWS ONLY</span>;</code></div>
+            </div>
+
+            <div class="tip-box tip">
+                <h4>Conseil : Pagination performante avec curseur</h4>
+                <p>Pour de grands jeux de donnees, evitez <code>OFFSET</code> eleve. Preferez une pagination par <strong>curseur</strong> (keyset pagination) basee sur la cle primaire ou une colonne indexee :</p>
+                <p><code>SELECT * FROM produits WHERE id &gt; 1000 ORDER BY id ASC LIMIT 10;</code></p>
+                <p>Cette approche est O(log n) grace a l'index, alors que OFFSET est O(n).</p>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 4</h4>
+                <ol>
+                    <li>Trouvez tous les etudiants dont le nom commence par "M" et qui ont une moyenne superieure a 12.</li>
+                    <li>Selectionnez les produits dont le prix est entre 20 et 100 euros, tries du plus cher au moins cher.</li>
+                    <li>Trouvez les etudiants qui n'ont pas d'email renseigne.</li>
+                    <li>Implementez une pagination de 5 elements par page et affichez la page 4.</li>
+                    <li>Utilisez une expression reguliere pour trouver les etudiants dont l'email contient un chiffre.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     CHAPITRE 5 : Jointures
+     ==================================================== -->
+<section id="ch5" class="chapter">
+    <div class="container">
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">5</div>
+                Chapitre 5
+            </div>
+            <h2>Jointures entre Tables</h2>
+            <p class="chapter-desc">Les jointures sont au coeur du modele relationnel. Apprenez a combiner les donnees de plusieurs tables avec INNER JOIN, LEFT/RIGHT/FULL JOIN, CROSS JOIN et les auto-jointures.</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>Le principe des jointures</h3>
+            <p>Dans une base de donnees relationnelle, les donnees sont reparties dans plusieurs tables pour eviter la redondance (normalisation). Les <strong>jointures</strong> permettent de recombiner ces donnees en etablissant des correspondances entre les colonnes de tables differentes, generalement via les cles primaires et etrangeres.</p>
+            <p>Chaque type de jointure definit quelles lignes sont incluses dans le resultat lorsqu'une correspondance est trouvee -- ou non -- entre les deux tables. Comprendre ces differences est essentiel pour ecrire des requetes correctes.</p>
+            <p>Considerons deux tables pour illustrer chaque type de jointure :</p>
+
+            <div class="diagram-box">Table: etudiants                    Table: notes
++----+-----------+                   +----+-------------+------+
+| id | nom       |                   | id | etudiant_id | note |
++----+-----------+                   +----+-------------+------+
+|  1 | Dupont    |                   |  1 |           1 | 15.0 |
+|  2 | Martin    |                   |  2 |           1 | 17.5 |
+|  3 | Bernard   |                   |  3 |           2 | 12.0 |
+|  4 | Petit     |                   |  4 |           5 | 14.0 |
++----+-----------+                   +----+-------------+------+
+
+Dupont (id=1) a 2 notes, Martin (id=2) a 1 note.
+Bernard (id=3) et Petit (id=4) n'ont aucune note.
+La note id=4 reference etudiant_id=5 qui n'existe pas dans etudiants.</div>
+
+            <h3>INNER JOIN -- Jointure interne</h3>
+            <p>L'INNER JOIN ne retourne que les lignes ayant une correspondance dans les <strong>deux</strong> tables. C'est la jointure la plus courante. Si une ligne d'une table n'a pas de correspondance dans l'autre, elle est exclue du resultat.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- INNER JOIN</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- INNER JOIN : seuls les etudiants ayant des notes</span>
+<span class="kw">SELECT</span>
+    e.nom,
+    e.prenom,
+    n.note,
+    m.nom <span class="kw">AS</span> matiere
+<span class="kw">FROM</span> etudiants e
+<span class="kw">INNER JOIN</span> notes n <span class="kw">ON</span> n.etudiant_id = e.id
+<span class="kw">INNER JOIN</span> matieres m <span class="kw">ON</span> n.matiere_id = m.id
+<span class="kw">ORDER BY</span> e.nom, m.nom;
+
+<span class="cm">-- Resultat : Bernard et Petit sont EXCLUS (pas de notes)</span>
+<span class="cm">-- La note avec etudiant_id=5 est aussi EXCLUE</span>
+
+<span class="cm">-- Syntaxe alternative avec USING (quand la colonne a le meme nom)</span>
+<span class="kw">SELECT</span> *
+<span class="kw">FROM</span> commandes c
+<span class="kw">INNER JOIN</span> clients cl <span class="kw">USING</span> (client_id);</code></div>
+            </div>
+
+            <h3>LEFT JOIN -- Jointure externe gauche</h3>
+            <p>LEFT JOIN retourne toutes les lignes de la table de <strong>gauche</strong>, meme si elles n'ont pas de correspondance dans la table de droite. Les colonnes de la table de droite sont remplies avec NULL quand il n'y a pas de correspondance. C'est le type de jointure le plus utilise apres INNER JOIN.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- LEFT JOIN</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- LEFT JOIN : TOUS les etudiants, avec ou sans notes</span>
+<span class="kw">SELECT</span>
+    e.nom,
+    e.prenom,
+    <span class="fn">COALESCE</span>(n.note::TEXT, <span class="str">'Pas de note'</span>) <span class="kw">AS</span> note
+<span class="kw">FROM</span> etudiants e
+<span class="kw">LEFT JOIN</span> notes n <span class="kw">ON</span> n.etudiant_id = e.id
+<span class="kw">ORDER BY</span> e.nom;
+
+<span class="cm">-- Trouver les etudiants SANS aucune note (anti-join)</span>
+<span class="kw">SELECT</span> e.nom, e.prenom
+<span class="kw">FROM</span> etudiants e
+<span class="kw">LEFT JOIN</span> notes n <span class="kw">ON</span> n.etudiant_id = e.id
+<span class="kw">WHERE</span> n.id <span class="kw">IS NULL</span>;
+
+<span class="cm">-- Compter les notes par etudiant (y compris ceux avec 0 notes)</span>
+<span class="kw">SELECT</span>
+    e.nom,
+    <span class="fn">COUNT</span>(n.id) <span class="kw">AS</span> nombre_notes,
+    <span class="fn">COALESCE</span>(<span class="fn">AVG</span>(n.note), <span class="num">0</span>) <span class="kw">AS</span> moyenne
+<span class="kw">FROM</span> etudiants e
+<span class="kw">LEFT JOIN</span> notes n <span class="kw">ON</span> n.etudiant_id = e.id
+<span class="kw">GROUP BY</span> e.id, e.nom
+<span class="kw">ORDER BY</span> moyenne <span class="kw">DESC</span>;</code></div>
+            </div>
+
+            <h3>RIGHT JOIN et FULL OUTER JOIN</h3>
+            <p><strong>RIGHT JOIN</strong> est le miroir du LEFT JOIN : toutes les lignes de la table de droite sont incluses, avec NULL pour la table de gauche quand il n'y a pas de correspondance. En pratique, on utilise rarement RIGHT JOIN car on peut toujours inverser l'ordre des tables et utiliser un LEFT JOIN.</p>
+            <p><strong>FULL OUTER JOIN</strong> combine LEFT et RIGHT : toutes les lignes des deux tables sont incluses. Les colonnes sont remplies avec NULL la ou il n'y a pas de correspondance. C'est utile pour detecter des orphelins dans les deux sens.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- RIGHT et FULL JOIN</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- FULL OUTER JOIN : toutes les lignes des deux cotes</span>
+<span class="kw">SELECT</span>
+    e.nom <span class="kw">AS</span> etudiant,
+    n.note,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN</span> e.id <span class="kw">IS NULL THEN</span> <span class="str">'Note orpheline'</span>
+        <span class="kw">WHEN</span> n.id <span class="kw">IS NULL THEN</span> <span class="str">'Etudiant sans note'</span>
+        <span class="kw">ELSE</span> <span class="str">'OK'</span>
+    <span class="kw">END</span> <span class="kw">AS</span> statut
+<span class="kw">FROM</span> etudiants e
+<span class="kw">FULL OUTER JOIN</span> notes n <span class="kw">ON</span> n.etudiant_id = e.id;</code></div>
+            </div>
+
+            <h3>CROSS JOIN et auto-jointure (Self-Join)</h3>
+            <p><strong>CROSS JOIN</strong> produit le <strong>produit cartesien</strong> des deux tables : chaque ligne de la premiere table est combinee avec chaque ligne de la seconde. Si la table A a 100 lignes et B en a 50, le resultat en aura 5000. A utiliser avec precaution, mais utile pour generer des combinaisons.</p>
+            <p>L'<strong>auto-jointure</strong> (self-join) consiste a joindre une table avec elle-meme. C'est essentiel pour modeliser des hierarchies (employe/manager, categorie/sous-categorie) ou pour comparer des lignes entre elles.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- CROSS JOIN et Self-Join</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- CROSS JOIN : toutes les combinaisons etudiant/matiere</span>
+<span class="kw">SELECT</span> e.nom, m.nom <span class="kw">AS</span> matiere
+<span class="kw">FROM</span> etudiants e
+<span class="kw">CROSS JOIN</span> matieres m
+<span class="kw">ORDER BY</span> e.nom, m.nom;
+
+<span class="cm">-- AUTO-JOINTURE : hierarchie employe/manager</span>
+<span class="kw">SELECT</span>
+    emp.nom     <span class="kw">AS</span> employe,
+    emp.poste,
+    mgr.nom     <span class="kw">AS</span> manager
+<span class="kw">FROM</span> employes emp
+<span class="kw">LEFT JOIN</span> employes mgr <span class="kw">ON</span> emp.manager_id = mgr.id
+<span class="kw">ORDER BY</span> mgr.nom, emp.nom;
+
+<span class="cm">-- Trouver les paires d'etudiants du meme pays</span>
+<span class="kw">SELECT</span>
+    e1.nom <span class="kw">AS</span> etudiant_1,
+    e2.nom <span class="kw">AS</span> etudiant_2,
+    e1.pays
+<span class="kw">FROM</span> etudiants e1
+<span class="kw">INNER JOIN</span> etudiants e2
+    <span class="kw">ON</span> e1.pays = e2.pays
+    <span class="kw">AND</span> e1.id <span class="op">&lt;</span> e2.id  <span class="cm">-- eviter doublons et auto-paires</span>
+<span class="kw">ORDER BY</span> e1.pays;</code></div>
+            </div>
+
+            <div class="tip-box best-practice">
+                <h4>Bonnes pratiques pour les jointures</h4>
+                <ul>
+                    <li>Utilisez toujours des <strong>alias courts</strong> pour les tables (e, n, m) pour la lisibilite.</li>
+                    <li>Preferez les <strong>conditions ON explicites</strong> plutot que les jointures implicites dans le WHERE (ancienne syntaxe).</li>
+                    <li>Assurez-vous que les colonnes de jointure sont <strong>indexees</strong> pour de bonnes performances.</li>
+                    <li>Utilisez LEFT JOIN + WHERE IS NULL pour les <strong>anti-jointures</strong> (trouver les absences).</li>
+                    <li>Evitez le CROSS JOIN sauf pour de tres petites tables ou un besoin explicite de combinaisons.</li>
+                </ul>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 5</h4>
+                <ol>
+                    <li>Ecrivez un INNER JOIN pour afficher chaque etudiant avec ses notes et les noms des matieres.</li>
+                    <li>Utilisez un LEFT JOIN pour lister tous les etudiants, y compris ceux sans aucune note, en affichant "Non evalue" pour les notes manquantes.</li>
+                    <li>Creez une table <code>employes</code> avec une colonne <code>manager_id</code> (auto-reference) et ecrivez une auto-jointure pour afficher chaque employe avec le nom de son manager.</li>
+                    <li>Utilisez un FULL OUTER JOIN pour identifier les notes orphelines (sans etudiant correspondant).</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     CHAPITRE 6 : Agregation et Regroupement
+     ==================================================== -->
+<section id="ch6" class="chapter">
+    <div class="container">
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">6</div>
+                Chapitre 6
+            </div>
+            <h2>Agregation et Regroupement</h2>
+            <p class="chapter-desc">Apprenez a synthetiser vos donnees avec les fonctions d'agregation (COUNT, SUM, AVG, MIN, MAX) et le regroupement avec GROUP BY et HAVING.</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>Les fonctions d'agregation</h3>
+            <p>Les fonctions d'agregation calculent une valeur unique a partir d'un ensemble de lignes. Elles sont essentielles pour les rapports, les tableaux de bord et toute analyse de donnees. Sans clause GROUP BY, elles s'appliquent a l'ensemble du jeu de resultats et retournent une seule ligne.</p>
+            <p>Voici les fonctions d'agregation les plus utilisees :</p>
+            <ul>
+                <li><strong>COUNT(*)</strong> : compte toutes les lignes, y compris les NULL. <code>COUNT(colonne)</code> ne compte que les valeurs non-NULL. <code>COUNT(DISTINCT colonne)</code> compte les valeurs uniques.</li>
+                <li><strong>SUM(colonne)</strong> : somme les valeurs numeriques. Ignore les NULL.</li>
+                <li><strong>AVG(colonne)</strong> : calcule la moyenne arithmetique. Ignore les NULL (attention : si 3 valeurs sur 5 sont NULL, la moyenne est calculee sur 2 valeurs).</li>
+                <li><strong>MIN(colonne)</strong> et <strong>MAX(colonne)</strong> : retournent la plus petite et la plus grande valeur. Fonctionnent aussi avec les dates et les chaines.</li>
+            </ul>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Fonctions d'agregation</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Statistiques globales</span>
+<span class="kw">SELECT</span>
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> total_etudiants,
+    <span class="fn">COUNT</span>(note_moyenne) <span class="kw">AS</span> etudiants_notes,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(note_moyenne), <span class="num">2</span>) <span class="kw">AS</span> moyenne_generale,
+    <span class="fn">MIN</span>(note_moyenne) <span class="kw">AS</span> note_min,
+    <span class="fn">MAX</span>(note_moyenne) <span class="kw">AS</span> note_max,
+    <span class="fn">ROUND</span>(<span class="fn">STDDEV</span>(note_moyenne), <span class="num">2</span>) <span class="kw">AS</span> ecart_type
+<span class="kw">FROM</span> etudiants
+<span class="kw">WHERE</span> actif = <span class="num">TRUE</span>;
+
+<span class="cm">-- COUNT avec DISTINCT</span>
+<span class="kw">SELECT</span>
+    <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> pays) <span class="kw">AS</span> nombre_pays,
+    <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> <span class="fn">EXTRACT</span>(<span class="kw">YEAR FROM</span> date_naissance)) <span class="kw">AS</span> annees_diff
+<span class="kw">FROM</span> etudiants;</code></div>
+            </div>
+
+            <h3>GROUP BY -- Regrouper les donnees</h3>
+            <p>GROUP BY divise les lignes en <strong>groupes</strong> selon les valeurs d'une ou plusieurs colonnes. Chaque fonction d'agregation est ensuite calculee separement pour chaque groupe. Une regle fondamentale : toute colonne dans le SELECT qui n'est pas dans une fonction d'agregation <strong>doit</strong> apparaitre dans le GROUP BY.</p>
+            <p>PostgreSQL offre aussi <code>GROUP BY ROLLUP</code> et <code>GROUP BY CUBE</code> pour generer des sous-totaux et des totaux croises, tres utiles pour les rapports financiers et les tableaux de bord.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- GROUP BY</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Nombre d'etudiants par pays</span>
+<span class="kw">SELECT</span>
+    pays,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> nombre
+<span class="kw">FROM</span> etudiants
+<span class="kw">GROUP BY</span> pays
+<span class="kw">ORDER BY</span> nombre <span class="kw">DESC</span>;
+
+<span class="cm">-- Moyenne des notes par matiere</span>
+<span class="kw">SELECT</span>
+    m.nom <span class="kw">AS</span> matiere,
+    <span class="fn">COUNT</span>(n.id) <span class="kw">AS</span> nombre_notes,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(n.note), <span class="num">2</span>) <span class="kw">AS</span> moyenne,
+    <span class="fn">MIN</span>(n.note) <span class="kw">AS</span> note_min,
+    <span class="fn">MAX</span>(n.note) <span class="kw">AS</span> note_max
+<span class="kw">FROM</span> matieres m
+<span class="kw">INNER JOIN</span> notes n <span class="kw">ON</span> n.matiere_id = m.id
+<span class="kw">GROUP BY</span> m.id, m.nom
+<span class="kw">ORDER BY</span> moyenne <span class="kw">DESC</span>;
+
+<span class="cm">-- Chiffre d'affaires mensuel avec ROLLUP pour les sous-totaux</span>
+<span class="kw">SELECT</span>
+    <span class="fn">EXTRACT</span>(<span class="kw">YEAR FROM</span> date_commande) <span class="kw">AS</span> annee,
+    <span class="fn">EXTRACT</span>(<span class="kw">MONTH FROM</span> date_commande) <span class="kw">AS</span> mois,
+    <span class="fn">SUM</span>(montant) <span class="kw">AS</span> chiffre_affaires,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> nb_commandes
+<span class="kw">FROM</span> commandes
+<span class="kw">GROUP BY</span> <span class="kw">ROLLUP</span>(
+    <span class="fn">EXTRACT</span>(<span class="kw">YEAR FROM</span> date_commande),
+    <span class="fn">EXTRACT</span>(<span class="kw">MONTH FROM</span> date_commande)
+)
+<span class="kw">ORDER BY</span> annee, mois;</code></div>
+            </div>
+
+            <h3>HAVING -- Filtrer les groupes</h3>
+            <p>HAVING filtre les groupes <strong>apres</strong> l'agregation, contrairement a WHERE qui filtre les lignes <strong>avant</strong>. C'est la distinction la plus importante a retenir : WHERE s'applique aux lignes individuelles, HAVING s'applique aux resultats agreges.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- HAVING</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Matieres avec une moyenne superieure a 14</span>
+<span class="kw">SELECT</span>
+    m.nom,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(n.note), <span class="num">2</span>) <span class="kw">AS</span> moyenne,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> nb_notes
+<span class="kw">FROM</span> matieres m
+<span class="kw">JOIN</span> notes n <span class="kw">ON</span> n.matiere_id = m.id
+<span class="kw">GROUP BY</span> m.id, m.nom
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(n.note) <span class="op">&gt;</span> <span class="num">14</span>
+<span class="kw">ORDER BY</span> moyenne <span class="kw">DESC</span>;
+
+<span class="cm">-- Pays avec plus de 10 etudiants</span>
+<span class="kw">SELECT</span> pays, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> total
+<span class="kw">FROM</span> etudiants
+<span class="kw">GROUP BY</span> pays
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) <span class="op">&gt;</span> <span class="num">10</span>
+<span class="kw">ORDER BY</span> total <span class="kw">DESC</span>;
+
+<span class="cm">-- Combiner WHERE et HAVING</span>
+<span class="kw">SELECT</span>
+    m.nom,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> nb_notes,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(n.note), <span class="num">2</span>) <span class="kw">AS</span> moyenne
+<span class="kw">FROM</span> matieres m
+<span class="kw">JOIN</span> notes n <span class="kw">ON</span> n.matiere_id = m.id
+<span class="kw">WHERE</span> n.note <span class="op">&gt;=</span> <span class="num">5</span>             <span class="cm">-- filtre AVANT groupement</span>
+<span class="kw">GROUP BY</span> m.id, m.nom
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) <span class="op">&gt;=</span> <span class="num">3</span>        <span class="cm">-- filtre APRES groupement</span>
+<span class="kw">ORDER BY</span> moyenne <span class="kw">DESC</span>;</code></div>
+            </div>
+
+            <div class="tip-box tip">
+                <h4>Conseil : Agregation avec FILTER</h4>
+                <p>PostgreSQL supporte la clause <code>FILTER</code> (standard SQL:2003) qui permet de calculer des agregats conditionnels sans CASE WHEN :</p>
+                <p><code>SELECT COUNT(*) FILTER (WHERE note &gt;= 10) AS admis, COUNT(*) FILTER (WHERE note &lt; 10) AS recales FROM notes;</code></p>
+                <p>C'est plus lisible et performant que l'alternative avec CASE.</p>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 6</h4>
+                <ol>
+                    <li>Calculez le nombre de produits, le prix moyen, le prix minimum et maximum pour chaque categorie.</li>
+                    <li>Trouvez les categories ayant plus de 5 produits et un prix moyen superieur a 50 euros.</li>
+                    <li>Affichez le chiffre d'affaires total par mois pour l'annee en cours, avec un total general (ROLLUP).</li>
+                    <li>Calculez, pour chaque matiere, le nombre d'etudiants admis (note &gt;= 10) et recales en utilisant FILTER.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     CHAPITRE 7 : Sous-requetes et CTE
+     ==================================================== -->
+<section id="ch7" class="chapter">
+    <div class="container">
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">7</div>
+                Chapitre 7
+            </div>
+            <h2>Sous-requetes et CTE</h2>
+            <p class="chapter-desc">Decomposez les problemes complexes avec les sous-requetes, les expressions de table communes (CTE) et les CTE recursifs pour representer des structures hierarchiques.</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>Les sous-requetes (Subqueries)</h3>
+            <p>Une sous-requete est une requete SELECT imbriquee dans une autre requete. Elle peut apparaitre dans le WHERE, le FROM, le SELECT ou meme le HAVING. Les sous-requetes sont un outil fondamental pour decomposer des problemes complexes en etapes logiques.</p>
+            <p>Il existe deux types principaux de sous-requetes : les sous-requetes <strong>non correlees</strong> (independantes de la requete principale, executees une seule fois) et les sous-requetes <strong>correlees</strong> (referencent des colonnes de la requete externe, executees pour chaque ligne).</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Sous-requetes</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Sous-requete scalaire dans WHERE</span>
+<span class="kw">SELECT</span> nom, prenom, note_moyenne
+<span class="kw">FROM</span> etudiants
+<span class="kw">WHERE</span> note_moyenne <span class="op">&gt;</span> (
+    <span class="kw">SELECT</span> <span class="fn">AVG</span>(note_moyenne) <span class="kw">FROM</span> etudiants
+);
+
+<span class="cm">-- Sous-requete avec IN</span>
+<span class="kw">SELECT</span> nom, prenom
+<span class="kw">FROM</span> etudiants
+<span class="kw">WHERE</span> id <span class="kw">IN</span> (
+    <span class="kw">SELECT DISTINCT</span> etudiant_id
+    <span class="kw">FROM</span> notes
+    <span class="kw">WHERE</span> note <span class="op">&gt;=</span> <span class="num">18</span>
+);
+
+<span class="cm">-- Sous-requete avec EXISTS (plus performant que IN pour de grands jeux)</span>
+<span class="kw">SELECT</span> e.nom, e.prenom
+<span class="kw">FROM</span> etudiants e
+<span class="kw">WHERE EXISTS</span> (
+    <span class="kw">SELECT</span> <span class="num">1</span>
+    <span class="kw">FROM</span> notes n
+    <span class="kw">WHERE</span> n.etudiant_id = e.id
+    <span class="kw">AND</span> n.note <span class="op">&gt;=</span> <span class="num">18</span>
+);
+
+<span class="cm">-- Sous-requete dans le FROM (table derivee)</span>
+<span class="kw">SELECT</span>
+    stats.matiere,
+    stats.moyenne,
+    stats.classement
+<span class="kw">FROM</span> (
+    <span class="kw">SELECT</span>
+        m.nom <span class="kw">AS</span> matiere,
+        <span class="fn">ROUND</span>(<span class="fn">AVG</span>(n.note), <span class="num">2</span>) <span class="kw">AS</span> moyenne,
+        <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> <span class="fn">AVG</span>(n.note) <span class="kw">DESC</span>) <span class="kw">AS</span> classement
+    <span class="kw">FROM</span> matieres m
+    <span class="kw">JOIN</span> notes n <span class="kw">ON</span> n.matiere_id = m.id
+    <span class="kw">GROUP BY</span> m.id, m.nom
+) stats
+<span class="kw">WHERE</span> stats.classement <span class="op">&lt;=</span> <span class="num">3</span>;
+
+<span class="cm">-- Sous-requete correlee dans le SELECT</span>
+<span class="kw">SELECT</span>
+    e.nom,
+    e.prenom,
+    (<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> notes n <span class="kw">WHERE</span> n.etudiant_id = e.id) <span class="kw">AS</span> nb_notes,
+    (<span class="kw">SELECT</span> <span class="fn">AVG</span>(note) <span class="kw">FROM</span> notes n <span class="kw">WHERE</span> n.etudiant_id = e.id) <span class="kw">AS</span> moyenne
+<span class="kw">FROM</span> etudiants e;</code></div>
+            </div>
+
+            <h3>CTE -- Common Table Expressions (WITH)</h3>
+            <p>Les CTE, introduites par le mot-cle <code>WITH</code>, permettent de definir des <strong>tables temporaires nommees</strong> utilisables dans la requete principale. Elles ameliorent considerablement la lisibilite des requetes complexes en les decomposant en blocs logiques nommes.</p>
+            <p>Les CTE sont particulierement utiles quand une meme sous-requete est utilisee plusieurs fois, ou quand la requete implique plusieurs niveaux de transformation. En PostgreSQL, les CTE sont evaluees (materialisees) par defaut, mais depuis PostgreSQL 12, vous pouvez utiliser <code>NOT MATERIALIZED</code> pour permettre l'inlining.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- CTE avec WITH</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- CTE simple : statistiques par matiere, puis filtrage</span>
+<span class="kw">WITH</span> stats_matieres <span class="kw">AS</span> (
+    <span class="kw">SELECT</span>
+        m.id,
+        m.nom,
+        <span class="fn">COUNT</span>(n.id)    <span class="kw">AS</span> nb_notes,
+        <span class="fn">ROUND</span>(<span class="fn">AVG</span>(n.note), <span class="num">2</span>) <span class="kw">AS</span> moyenne,
+        <span class="fn">MIN</span>(n.note)    <span class="kw">AS</span> note_min,
+        <span class="fn">MAX</span>(n.note)    <span class="kw">AS</span> note_max
+    <span class="kw">FROM</span> matieres m
+    <span class="kw">JOIN</span> notes n <span class="kw">ON</span> n.matiere_id = m.id
+    <span class="kw">GROUP BY</span> m.id, m.nom
+)
+<span class="kw">SELECT</span> *
+<span class="kw">FROM</span> stats_matieres
+<span class="kw">WHERE</span> nb_notes <span class="op">&gt;=</span> <span class="num">5</span>
+  <span class="kw">AND</span> moyenne <span class="op">&gt;</span> <span class="num">12</span>
+<span class="kw">ORDER BY</span> moyenne <span class="kw">DESC</span>;
+
+<span class="cm">-- Plusieurs CTE chainees</span>
+<span class="kw">WITH</span>
+etudiants_moyennes <span class="kw">AS</span> (
+    <span class="kw">SELECT</span>
+        e.id, e.nom, e.prenom,
+        <span class="fn">ROUND</span>(<span class="fn">AVG</span>(n.note), <span class="num">2</span>) <span class="kw">AS</span> moyenne
+    <span class="kw">FROM</span> etudiants e
+    <span class="kw">JOIN</span> notes n <span class="kw">ON</span> n.etudiant_id = e.id
+    <span class="kw">GROUP BY</span> e.id, e.nom, e.prenom
+),
+classement <span class="kw">AS</span> (
+    <span class="kw">SELECT</span>
+        *,
+        <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> moyenne <span class="kw">DESC</span>) <span class="kw">AS</span> rang
+    <span class="kw">FROM</span> etudiants_moyennes
+)
+<span class="kw">SELECT</span> nom, prenom, moyenne, rang
+<span class="kw">FROM</span> classement
+<span class="kw">WHERE</span> rang <span class="op">&lt;=</span> <span class="num">10</span>;</code></div>
+            </div>
+
+            <h3>CTE Recursifs</h3>
+            <p>Les CTE recursifs sont un outil puissant pour parcourir des <strong>structures hierarchiques</strong> : arbres de categories, organigrammes, graphes, genealogies. Ils se composent d'un <strong>cas de base</strong> (anchor) et d'un <strong>cas recursif</strong> qui reference le CTE lui-meme, relies par UNION ALL.</p>
+            <p>Attention a toujours definir une condition d'arret pour eviter les boucles infinies. PostgreSQL propose aussi le mot-cle <code>CYCLE</code> (depuis PostgreSQL 14) pour detecter automatiquement les cycles dans les donnees.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- CTE Recursif</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Hierarchie de categories (arborescence)</span>
+<span class="kw">WITH RECURSIVE</span> arbre_categories <span class="kw">AS</span> (
+    <span class="cm">-- Cas de base : categories racines (sans parent)</span>
+    <span class="kw">SELECT</span>
+        id,
+        nom,
+        parent_id,
+        <span class="num">0</span> <span class="kw">AS</span> profondeur,
+        nom::TEXT <span class="kw">AS</span> chemin
+    <span class="kw">FROM</span> categories
+    <span class="kw">WHERE</span> parent_id <span class="kw">IS NULL</span>
+
+    <span class="kw">UNION ALL</span>
+
+    <span class="cm">-- Cas recursif : enfants</span>
+    <span class="kw">SELECT</span>
+        c.id,
+        c.nom,
+        c.parent_id,
+        a.profondeur + <span class="num">1</span>,
+        a.chemin <span class="op">||</span> <span class="str">' &gt; '</span> <span class="op">||</span> c.nom
+    <span class="kw">FROM</span> categories c
+    <span class="kw">INNER JOIN</span> arbre_categories a <span class="kw">ON</span> c.parent_id = a.id
+)
+<span class="kw">SELECT</span>
+    <span class="fn">REPEAT</span>(<span class="str">'  '</span>, profondeur) <span class="op">||</span> nom <span class="kw">AS</span> categorie_indentee,
+    chemin,
+    profondeur
+<span class="kw">FROM</span> arbre_categories
+<span class="kw">ORDER BY</span> chemin;
+
+<span class="cm">-- Generer une serie de dates (utile pour les rapports)</span>
+<span class="kw">WITH RECURSIVE</span> dates <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> <span class="str">'2026-01-01'</span>::DATE <span class="kw">AS</span> jour
+    <span class="kw">UNION ALL</span>
+    <span class="kw">SELECT</span> jour + <span class="num">1</span>
+    <span class="kw">FROM</span> dates
+    <span class="kw">WHERE</span> jour <span class="op">&lt;</span> <span class="str">'2026-01-31'</span>
+)
+<span class="kw">SELECT</span> jour, <span class="fn">TO_CHAR</span>(jour, <span class="str">'Day'</span>) <span class="kw">AS</span> jour_semaine
+<span class="kw">FROM</span> dates;</code></div>
+            </div>
+
+            <div class="tip-box warning">
+                <h4>Attention : Performances des CTE recursifs</h4>
+                <p>Les CTE recursifs peuvent devenir couteux si la hierarchie est tres profonde ou si les donnees contiennent des cycles. Ajoutez toujours une condition d'arret dans la partie recursive (par exemple <code>WHERE profondeur &lt; 20</code>) et indexez les colonnes de jointure (parent_id).</p>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 7</h4>
+                <ol>
+                    <li>Ecrivez une sous-requete pour trouver les etudiants dont la moyenne est superieure a la moyenne globale de leur promotion.</li>
+                    <li>Utilisez un CTE pour calculer le classement des etudiants par moyenne et affichez le top 5.</li>
+                    <li>Creez une table <code>categories</code> hierarchique et ecrivez un CTE recursif pour afficher l'arborescence complete avec indentation.</li>
+                    <li>Generez une serie de dates pour le mois courant avec un CTE recursif et faites un LEFT JOIN avec les commandes pour afficher le CA quotidien (y compris les jours sans commande).</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     CHAPITRE 8 : Fonctions de Fenetrage
+     ==================================================== -->
+<section id="ch8" class="chapter">
+    <div class="container">
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">8</div>
+                Chapitre 8
+            </div>
+            <h2>Fonctions de Fenetrage (Window Functions)</h2>
+            <p class="chapter-desc">Les fonctions de fenetrage permettent de calculer des valeurs sur un ensemble de lignes liees a la ligne courante, sans regrouper les resultats. C'est l'outil le plus puissant du SQL analytique.</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>Comprendre la clause OVER</h3>
+            <p>Les fonctions de fenetrage effectuent un calcul sur un <strong>ensemble de lignes</strong> (la "fenetre") defini par la clause <code>OVER</code>. Contrairement a GROUP BY, les fonctions de fenetrage ne reduisent pas le nombre de lignes : chaque ligne du resultat conserve ses valeurs individuelles tout en accedant aux resultats agreges de sa fenetre.</p>
+            <p>La clause OVER peut contenir <code>PARTITION BY</code> (divise les lignes en partitions independantes), <code>ORDER BY</code> (definit l'ordre dans la partition) et une <strong>specification de cadre</strong> (frame) qui delimite les lignes prises en compte pour le calcul.</p>
+            <p>Si la clause OVER est vide <code>OVER()</code>, la fenetre englobe toutes les lignes du jeu de resultats. C'est equivalent a un agregat global, mais sans GROUP BY.</p>
+
+            <h3>ROW_NUMBER, RANK et DENSE_RANK</h3>
+            <p>Ces trois fonctions attribuent un <strong>numero de classement</strong> a chaque ligne, mais avec des comportements differents en cas d'egalite :</p>
+            <ul>
+                <li><strong>ROW_NUMBER()</strong> : numeros uniques consecutifs (1, 2, 3, 4...), meme en cas d'egalite.</li>
+                <li><strong>RANK()</strong> : meme rang pour les egalites, avec des trous (1, 2, 2, 4...).</li>
+                <li><strong>DENSE_RANK()</strong> : meme rang pour les egalites, sans trous (1, 2, 2, 3...).</li>
+            </ul>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Classement avec fonctions de fenetrage</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Classement des etudiants par matiere</span>
+<span class="kw">SELECT</span>
+    e.nom,
+    m.nom <span class="kw">AS</span> matiere,
+    n.note,
+    <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (
+        <span class="kw">PARTITION BY</span> m.id
+        <span class="kw">ORDER BY</span> n.note <span class="kw">DESC</span>
+    ) <span class="kw">AS</span> numero,
+    <span class="fn">RANK</span>() <span class="kw">OVER</span> (
+        <span class="kw">PARTITION BY</span> m.id
+        <span class="kw">ORDER BY</span> n.note <span class="kw">DESC</span>
+    ) <span class="kw">AS</span> rang,
+    <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span> (
+        <span class="kw">PARTITION BY</span> m.id
+        <span class="kw">ORDER BY</span> n.note <span class="kw">DESC</span>
+    ) <span class="kw">AS</span> rang_dense
+<span class="kw">FROM</span> notes n
+<span class="kw">JOIN</span> etudiants e <span class="kw">ON</span> e.id = n.etudiant_id
+<span class="kw">JOIN</span> matieres m <span class="kw">ON</span> m.id = n.matiere_id
+<span class="kw">ORDER BY</span> m.nom, n.note <span class="kw">DESC</span>;
+
+<span class="cm">-- Top 3 par matiere avec un CTE</span>
+<span class="kw">WITH</span> classement <span class="kw">AS</span> (
+    <span class="kw">SELECT</span>
+        e.nom, m.nom <span class="kw">AS</span> matiere, n.note,
+        <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span> (
+            <span class="kw">PARTITION BY</span> m.id <span class="kw">ORDER BY</span> n.note <span class="kw">DESC</span>
+        ) <span class="kw">AS</span> rang
+    <span class="kw">FROM</span> notes n
+    <span class="kw">JOIN</span> etudiants e <span class="kw">ON</span> e.id = n.etudiant_id
+    <span class="kw">JOIN</span> matieres m <span class="kw">ON</span> m.id = n.matiere_id
+)
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> classement <span class="kw">WHERE</span> rang <span class="op">&lt;=</span> <span class="num">3</span>;</code></div>
+            </div>
+
+            <h3>LAG, LEAD et NTILE</h3>
+            <p><strong>LAG(colonne, n)</strong> accede a la valeur d'une ligne <strong>precedente</strong> dans la fenetre (n lignes en arriere, defaut 1). <strong>LEAD(colonne, n)</strong> accede a une ligne <strong>suivante</strong>. Ces fonctions sont ideales pour calculer des variations entre periodes, des differences jour a jour, ou detecter des tendances.</p>
+            <p><strong>NTILE(n)</strong> divise les lignes en n groupes de taille aussi egale que possible. Utile pour creer des quartiles, des deciles ou des percentiles.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- LAG, LEAD, NTILE</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Evolution du CA mensuel avec LAG</span>
+<span class="kw">SELECT</span>
+    mois,
+    chiffre_affaires,
+    <span class="fn">LAG</span>(chiffre_affaires) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> mois) <span class="kw">AS</span> ca_precedent,
+    <span class="fn">ROUND</span>(
+        (chiffre_affaires - <span class="fn">LAG</span>(chiffre_affaires) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> mois))
+        / <span class="fn">LAG</span>(chiffre_affaires) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> mois) * <span class="num">100</span>, <span class="num">2</span>
+    ) <span class="kw">AS</span> variation_pct
+<span class="kw">FROM</span> ca_mensuel;
+
+<span class="cm">-- Comparer chaque note avec la suivante et la precedente</span>
+<span class="kw">SELECT</span>
+    e.nom,
+    n.note,
+    n.date_examen,
+    <span class="fn">LAG</span>(n.note) <span class="kw">OVER</span> (
+        <span class="kw">PARTITION BY</span> e.id <span class="kw">ORDER BY</span> n.date_examen
+    ) <span class="kw">AS</span> note_precedente,
+    <span class="fn">LEAD</span>(n.note) <span class="kw">OVER</span> (
+        <span class="kw">PARTITION BY</span> e.id <span class="kw">ORDER BY</span> n.date_examen
+    ) <span class="kw">AS</span> note_suivante
+<span class="kw">FROM</span> notes n
+<span class="kw">JOIN</span> etudiants e <span class="kw">ON</span> e.id = n.etudiant_id;
+
+<span class="cm">-- Repartir les etudiants en quartiles de moyenne</span>
+<span class="kw">SELECT</span>
+    nom,
+    note_moyenne,
+    <span class="fn">NTILE</span>(<span class="num">4</span>) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> note_moyenne <span class="kw">DESC</span>) <span class="kw">AS</span> quartile
+<span class="kw">FROM</span> etudiants
+<span class="kw">WHERE</span> note_moyenne <span class="kw">IS NOT NULL</span>;
+
+<span class="cm">-- Cumul glissant (running total) et moyenne mobile</span>
+<span class="kw">SELECT</span>
+    date_commande,
+    montant,
+    <span class="fn">SUM</span>(montant) <span class="kw">OVER</span> (
+        <span class="kw">ORDER BY</span> date_commande
+        <span class="kw">ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</span>
+    ) <span class="kw">AS</span> cumul,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(montant) <span class="kw">OVER</span> (
+        <span class="kw">ORDER BY</span> date_commande
+        <span class="kw">ROWS BETWEEN</span> <span class="num">6</span> <span class="kw">PRECEDING AND CURRENT ROW</span>
+    ), <span class="num">2</span>) <span class="kw">AS</span> moyenne_mobile_7j
+<span class="kw">FROM</span> commandes;</code></div>
+            </div>
+
+            <div class="tip-box best-practice">
+                <h4>Bonnes pratiques pour les fonctions de fenetrage</h4>
+                <ul>
+                    <li>Utilisez des <strong>fenetres nommees</strong> avec <code>WINDOW w AS (...)</code> quand la meme fenetre est utilisee plusieurs fois.</li>
+                    <li>Attention au <strong>cadre par defaut</strong> : avec ORDER BY, le cadre par defaut est <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>, pas toute la partition.</li>
+                    <li>Les fonctions de fenetrage ne peuvent pas etre utilisees dans WHERE ou HAVING. Utilisez un CTE ou une sous-requete pour filtrer sur le resultat.</li>
+                    <li>Indexez les colonnes utilisees dans PARTITION BY et ORDER BY pour de meilleures performances.</li>
+                </ul>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 8</h4>
+                <ol>
+                    <li>Classez les etudiants par note moyenne dans chaque matiere avec DENSE_RANK. Affichez uniquement les 3 premiers de chaque matiere.</li>
+                    <li>Calculez la variation en pourcentage du chiffre d'affaires quotidien par rapport au jour precedent avec LAG.</li>
+                    <li>Creez une moyenne mobile sur 7 jours des ventes quotidiennes.</li>
+                    <li>Divisez les produits en 5 groupes de prix (quintiles) avec NTILE et affichez le prix moyen de chaque groupe.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     CHAPITRE 9 : Index et Optimisation
+     ==================================================== -->
+<section id="ch9" class="chapter">
+    <div class="container">
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">9</div>
+                Chapitre 9
+            </div>
+            <h2>Index et Optimisation des Requetes</h2>
+            <p class="chapter-desc">Comprenez les differents types d'index (B-tree, GIN, GiST, BRIN), apprenez a lire les plans d'execution avec EXPLAIN ANALYZE et optimisez vos requetes pour des performances maximales.</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>Pourquoi les index sont essentiels</h3>
+            <p>Sans index, PostgreSQL effectue un <strong>parcours sequentiel</strong> (Sequential Scan) de toute la table pour trouver les lignes correspondant a vos conditions. Sur une table de millions de lignes, cela peut prendre des secondes, voire des minutes. Un index est une structure de donnees auxiliaire qui permet de localiser rapidement les lignes pertinentes, comme l'index d'un livre vous permet de trouver un sujet sans lire chaque page.</p>
+            <p>Cependant, les index ne sont pas gratuits : ils occupent de l'espace disque, et chaque INSERT, UPDATE ou DELETE doit aussi mettre a jour les index concernes. L'art de l'optimisation consiste a creer les <strong>bons</strong> index -- ceux qui accelerent les requetes les plus frequentes et les plus couteuses -- sans surcharger le systeme d'index inutiles.</p>
+
+            <h3>Les types d'index PostgreSQL</h3>
+            <p>PostgreSQL propose une variete d'algorithmes d'indexation, chacun adapte a des cas d'utilisation specifiques :</p>
+            <p><strong>B-tree</strong> (par defaut) : l'index le plus polyvalent. Il gere efficacement les comparaisons d'egalite (<code>=</code>) et de plage (<code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>), ainsi que le tri (<code>ORDER BY</code>). C'est le choix par defaut pour 90% des cas.</p>
+            <p><strong>Hash</strong> : optimise uniquement pour les comparaisons d'egalite (<code>=</code>). Plus compact que B-tree pour ce cas precis, mais ne supporte pas les recherches par plage. Rarement utilise en pratique.</p>
+            <p><strong>GIN</strong> (Generalized Inverted Index) : ideal pour les types contenant plusieurs valeurs -- tableaux, JSONB, recherche plein texte (tsvector). L'index contient une entree pour chaque element, pointant vers les lignes qui le contiennent.</p>
+            <p><strong>GiST</strong> (Generalized Search Tree) : supporte les donnees multidimensionnelles et les requetes de proximite. Utilise pour les donnees geographiques (PostGIS), les plages (tsrange, int4range) et la recherche par similarite.</p>
+            <p><strong>BRIN</strong> (Block Range Index) : tres compact, ideal pour les colonnes dont les valeurs sont naturellement correlees avec l'ordre physique des lignes (comme un horodatage d'insertion). Beaucoup plus petit qu'un B-tree mais moins precis.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Creation d'index</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Index B-tree standard</span>
+<span class="kw">CREATE INDEX</span> idx_etudiants_nom <span class="kw">ON</span> etudiants (nom);
+
+<span class="cm">-- Index unique (equivalent a une contrainte UNIQUE)</span>
+<span class="kw">CREATE UNIQUE INDEX</span> idx_etudiants_email <span class="kw">ON</span> etudiants (email);
+
+<span class="cm">-- Index composite (multi-colonnes)</span>
+<span class="kw">CREATE INDEX</span> idx_notes_etudiant_matiere
+    <span class="kw">ON</span> notes (etudiant_id, matiere_id);
+
+<span class="cm">-- Index partiel (seulement les lignes qui matchent la condition)</span>
+<span class="kw">CREATE INDEX</span> idx_etudiants_actifs
+    <span class="kw">ON</span> etudiants (nom, prenom)
+    <span class="kw">WHERE</span> actif = <span class="num">TRUE</span>;
+
+<span class="cm">-- Index sur expression</span>
+<span class="kw">CREATE INDEX</span> idx_etudiants_nom_lower
+    <span class="kw">ON</span> etudiants (<span class="fn">LOWER</span>(nom));
+
+<span class="cm">-- Index GIN pour JSONB</span>
+<span class="kw">CREATE INDEX</span> idx_produits_metadata
+    <span class="kw">ON</span> produits <span class="kw">USING</span> <span class="fn">gin</span> (metadata);
+
+<span class="cm">-- Index GIN pour recherche plein texte</span>
+<span class="kw">CREATE INDEX</span> idx_articles_search
+    <span class="kw">ON</span> articles <span class="kw">USING</span> <span class="fn">gin</span> (
+        <span class="fn">to_tsvector</span>(<span class="str">'french'</span>, titre <span class="op">||</span> <span class="str">' '</span> <span class="op">||</span> contenu)
+    );
+
+<span class="cm">-- Index BRIN pour les donnees temporelles (tres compact)</span>
+<span class="kw">CREATE INDEX</span> idx_logs_timestamp
+    <span class="kw">ON</span> logs <span class="kw">USING</span> <span class="fn">brin</span> (created_at);
+
+<span class="cm">-- Index INCLUDE (covering index) -- depuis PostgreSQL 11</span>
+<span class="kw">CREATE INDEX</span> idx_etudiants_covering
+    <span class="kw">ON</span> etudiants (matricule)
+    <span class="kw">INCLUDE</span> (nom, prenom, email);</code></div>
+            </div>
+
+            <h3>EXPLAIN ANALYZE -- Comprendre les plans d'execution</h3>
+            <p><code>EXPLAIN</code> affiche le plan d'execution que PostgreSQL prevoit pour une requete, sans l'executer. <code>EXPLAIN ANALYZE</code> execute reellement la requete et compare les estimations avec les resultats reels -- c'est l'outil de diagnostic le plus important pour l'optimisation.</p>
+            <p>Les metriques cles a observer dans un plan d'execution sont : le <strong>type de scan</strong> (Seq Scan vs Index Scan), le <strong>cout estime</strong> (startup..total), le <strong>nombre de lignes</strong> estimees vs reelles, et le <strong>temps d'execution</strong> reel en millisecondes.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- EXPLAIN ANALYZE</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Plan d'execution sans executer la requete</span>
+<span class="kw">EXPLAIN</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> etudiants <span class="kw">WHERE</span> nom = <span class="str">'Dupont'</span>;
+
+<span class="cm">-- Plan avec execution reelle et metriques detaillees</span>
+<span class="kw">EXPLAIN</span> (<span class="fn">ANALYZE</span>, <span class="fn">BUFFERS</span>, <span class="fn">FORMAT TEXT</span>)
+<span class="kw">SELECT</span>
+    e.nom, m.nom <span class="kw">AS</span> matiere, <span class="fn">AVG</span>(n.note) <span class="kw">AS</span> moyenne
+<span class="kw">FROM</span> etudiants e
+<span class="kw">JOIN</span> notes n <span class="kw">ON</span> n.etudiant_id = e.id
+<span class="kw">JOIN</span> matieres m <span class="kw">ON</span> m.id = n.matiere_id
+<span class="kw">WHERE</span> e.actif = <span class="num">TRUE</span>
+<span class="kw">GROUP BY</span> e.id, e.nom, m.id, m.nom
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(n.note) <span class="op">&gt;</span> <span class="num">14</span>;
+
+<span class="cm">-- Exemple de sortie typique :</span>
+<span class="cm">-- HashAggregate  (cost=45.12..47.34 rows=15 width=68)</span>
+<span class="cm">--                (actual time=0.892..0.921 rows=12 loops=1)</span>
+<span class="cm">--   Filter: (avg(n.note) > 14)</span>
+<span class="cm">--   -> Hash Join  (cost=12.45..43.01 rows=200 width=40)</span>
+<span class="cm">--        Hash Cond: (n.etudiant_id = e.id)</span>
+<span class="cm">--        -> Seq Scan on notes n (...)</span>
+<span class="cm">--        -> Hash</span>
+<span class="cm">--             -> Index Scan on etudiants e (...)</span>
+<span class="cm">--                  Filter: (actif = true)</span>
+<span class="cm">-- Planning Time: 0.234 ms</span>
+<span class="cm">-- Execution Time: 1.045 ms</span></code></div>
+            </div>
+
+            <div class="tip-box tip">
+                <h4>Conseil : Strategies d'optimisation</h4>
+                <ul>
+                    <li><strong>Indexez les colonnes du WHERE et du JOIN</strong> en priorite.</li>
+                    <li>Un index composite <code>(a, b)</code> sert les requetes sur <code>a</code> seul et <code>(a, b)</code>, mais PAS sur <code>b</code> seul (regle du prefixe).</li>
+                    <li>Utilisez des <strong>index partiels</strong> pour les colonnes avec des valeurs reparties inegalement (ex: <code>WHERE actif = TRUE</code> sur 5% des lignes).</li>
+                    <li>Lancez <code>ANALYZE</code> apres un chargement massif de donnees pour mettre a jour les statistiques de l'optimiseur.</li>
+                    <li>Surveillez les <strong>index inutilises</strong> avec <code>pg_stat_user_indexes</code> et supprimez-les.</li>
+                    <li>Attention au probleme N+1 dans les applications : preferez les jointures aux sous-requetes repetees.</li>
+                </ul>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 9</h4>
+                <ol>
+                    <li>Creez un index B-tree sur la colonne <code>email</code> de la table etudiants. Utilisez EXPLAIN ANALYZE pour comparer un SELECT avec et sans index.</li>
+                    <li>Creez un index partiel sur les produits actifs (WHERE actif = TRUE) et verifiez qu'il est utilise par l'optimiseur.</li>
+                    <li>Creez un index GIN sur une colonne JSONB et ecrivez une requete qui l'utilise.</li>
+                    <li>Identifiez les index inutilises dans votre base en consultant <code>pg_stat_user_indexes</code>.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     CHAPITRE 10 : Transactions et Concurrence
+     ==================================================== -->
+<section id="ch10" class="chapter">
+    <div class="container">
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">10</div>
+                Chapitre 10
+            </div>
+            <h2>Transactions et Concurrence</h2>
+            <p class="chapter-desc">Comprenez les proprietes ACID, les niveaux d'isolation, le mecanisme MVCC de PostgreSQL, la gestion des deadlocks et les savepoints.</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>Les proprietes ACID</h3>
+            <p>Une <strong>transaction</strong> est un ensemble d'operations SQL qui doivent etre executees comme un bloc indivisible. Les proprietes ACID garantissent la fiabilite des transactions, meme en cas de panne ou d'acces concurrent :</p>
+            <ul>
+                <li><strong>Atomicite (Atomicity)</strong> : toutes les operations de la transaction sont executees, ou aucune. Si une operation echoue, tout est annule (rollback).</li>
+                <li><strong>Coherence (Consistency)</strong> : la transaction fait passer la base d'un etat coherent a un autre. Toutes les contraintes sont respectees.</li>
+                <li><strong>Isolation</strong> : les transactions concurrentes ne doivent pas s'interferer. Chaque transaction voit un etat coherent de la base, comme si elle etait executee seule.</li>
+                <li><strong>Durabilite (Durability)</strong> : une fois la transaction validee (COMMIT), les modifications sont permanentes, meme en cas de panne systeme. PostgreSQL assure cela via le WAL (Write-Ahead Logging).</li>
+            </ul>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Transactions de base</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Transaction basique</span>
+<span class="kw">BEGIN</span>;
+
+<span class="kw">UPDATE</span> comptes <span class="kw">SET</span> solde = solde - <span class="num">100</span> <span class="kw">WHERE</span> id = <span class="num">1</span>;
+<span class="kw">UPDATE</span> comptes <span class="kw">SET</span> solde = solde + <span class="num">100</span> <span class="kw">WHERE</span> id = <span class="num">2</span>;
+
+<span class="cm">-- Verifier avant de valider</span>
+<span class="kw">SELECT</span> id, nom, solde <span class="kw">FROM</span> comptes <span class="kw">WHERE</span> id <span class="kw">IN</span> (<span class="num">1</span>, <span class="num">2</span>);
+
+<span class="kw">COMMIT</span>; <span class="cm">-- ou ROLLBACK pour tout annuler</span>
+
+<span class="cm">-- Transaction avec SAVEPOINT</span>
+<span class="kw">BEGIN</span>;
+
+<span class="kw">INSERT INTO</span> commandes (client_id, total) <span class="kw">VALUES</span> (<span class="num">1</span>, <span class="num">250.00</span>);
+<span class="kw">SAVEPOINT</span> avant_details;
+
+<span class="kw">INSERT INTO</span> details_commande (commande_id, produit_id, qte)
+<span class="kw">VALUES</span> (<span class="fn">currval</span>(<span class="str">'commandes_id_seq'</span>), <span class="num">99</span>, <span class="num">1</span>);
+<span class="cm">-- Erreur ! Produit 99 n'existe pas</span>
+
+<span class="kw">ROLLBACK TO SAVEPOINT</span> avant_details;
+<span class="cm">-- La commande est conservee, seul le detail est annule</span>
+
+<span class="kw">INSERT INTO</span> details_commande (commande_id, produit_id, qte)
+<span class="kw">VALUES</span> (<span class="fn">currval</span>(<span class="str">'commandes_id_seq'</span>), <span class="num">42</span>, <span class="num">1</span>);
+
+<span class="kw">COMMIT</span>;</code></div>
+            </div>
+
+            <h3>Les niveaux d'isolation</h3>
+            <p>Le niveau d'isolation definit le degre de visibilite des modifications effectuees par d'autres transactions concurrentes. PostgreSQL supporte quatre niveaux, conformes au standard SQL :</p>
+            <p><strong>READ UNCOMMITTED</strong> : en PostgreSQL, il se comporte comme READ COMMITTED (pas de "dirty reads"). PostgreSQL ne supporte pas les lectures non validees.</p>
+            <p><strong>READ COMMITTED</strong> (defaut) : chaque instruction SQL voit les donnees telles qu'elles etaient au debut de l'instruction (pas de la transaction). Les modifications validees par d'autres transactions entre deux instructions sont visibles.</p>
+            <p><strong>REPEATABLE READ</strong> : la transaction voit un snapshot coherent pris au debut de la transaction. Les modifications validees par d'autres transactions apres le debut de la transaction ne sont pas visibles. Les conflits d'ecriture provoquent une erreur de serialisation.</p>
+            <p><strong>SERIALIZABLE</strong> : le niveau le plus strict. Garantit que le resultat est identique a une execution sequentielle des transactions. Utilise la technique SSI (Serializable Snapshot Isolation). Les transactions qui ne peuvent pas etre serialisees sont annulees.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Niveaux d'isolation</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Definir le niveau d'isolation pour une transaction</span>
+<span class="kw">BEGIN</span> <span class="kw">ISOLATION LEVEL</span> <span class="fn">REPEATABLE READ</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> comptes <span class="kw">WHERE</span> id = <span class="num">1</span>;
+<span class="cm">-- ... autres operations ...</span>
+<span class="kw">COMMIT</span>;
+
+<span class="cm">-- Definir le niveau par defaut pour la session</span>
+<span class="kw">SET</span> default_transaction_isolation = <span class="str">'serializable'</span>;
+
+<span class="cm">-- Verifier le niveau actuel</span>
+<span class="kw">SHOW</span> transaction_isolation;
+
+<span class="cm">-- Verrouillage explicite d'une ligne (SELECT FOR UPDATE)</span>
+<span class="kw">BEGIN</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> comptes
+<span class="kw">WHERE</span> id = <span class="num">1</span>
+<span class="kw">FOR UPDATE</span>;  <span class="cm">-- verrouille la ligne jusqu'au COMMIT</span>
+
+<span class="kw">UPDATE</span> comptes <span class="kw">SET</span> solde = solde - <span class="num">50</span> <span class="kw">WHERE</span> id = <span class="num">1</span>;
+<span class="kw">COMMIT</span>;</code></div>
+            </div>
+
+            <h3>MVCC -- Multi-Version Concurrency Control</h3>
+            <p>PostgreSQL utilise le <strong>MVCC</strong> pour gerer la concurrence sans verrouiller les lecteurs. Chaque modification cree une nouvelle <strong>version</strong> de la ligne plutot que d'ecraser l'ancienne. Les lecteurs voient un snapshot coherent de la base sans etre bloques par les ecrivains, et vice versa. Les anciennes versions sont nettoyees par le processus <code>VACUUM</code>.</p>
+            <p>Chaque ligne possede deux champs systeme invisibles : <code>xmin</code> (ID de la transaction qui a cree la version) et <code>xmax</code> (ID de la transaction qui a supprime/remplace la version, ou 0 si elle est toujours active). C'est le mecanisme qui permet a PostgreSQL d'offrir des lectures non bloquantes meme sous forte charge d'ecriture.</p>
+
+            <div class="tip-box warning">
+                <h4>Attention : Deadlocks</h4>
+                <p>Un <strong>deadlock</strong> (verrou mortel) survient quand deux transactions s'attendent mutuellement. PostgreSQL detecte automatiquement les deadlocks (delai configurable via <code>deadlock_timeout</code>, defaut 1s) et annule une des transactions avec l'erreur <code>ERROR: deadlock detected</code>.</p>
+                <p>Pour eviter les deadlocks, verrouillez toujours les lignes dans le <strong>meme ordre</strong> (par exemple, par ID croissant) et gardez les transactions aussi courtes que possible.</p>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 10</h4>
+                <ol>
+                    <li>Ecrivez une transaction qui transfere 200 euros d'un compte a un autre, avec verification du solde suffisant (ROLLBACK si solde insuffisant).</li>
+                    <li>Experimentez les niveaux d'isolation : ouvrez deux sessions psql, une en READ COMMITTED et l'autre en REPEATABLE READ. Observez les differences de visibilite.</li>
+                    <li>Utilisez SAVEPOINT pour inserer une commande avec ses details, en annulant uniquement les details en cas d'erreur.</li>
+                    <li>Provoquez un deadlock entre deux sessions et observez le message d'erreur de PostgreSQL.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     CHAPITRE 11 : Vues, Fonctions et Triggers
+     ==================================================== -->
+<section id="ch11" class="chapter">
+    <div class="container">
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">11</div>
+                Chapitre 11
+            </div>
+            <h2>Vues, Fonctions et Triggers</h2>
+            <p class="chapter-desc">Creez des abstractions avec les vues et les vues materialisees, encapsulez la logique metier dans des fonctions PL/pgSQL, et automatisez les traitements avec les triggers.</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>Les vues (CREATE VIEW)</h3>
+            <p>Une <strong>vue</strong> est une requete SQL nommee et enregistree dans le catalogue de la base. Elle se comporte comme une table virtuelle : quand vous interrogez une vue, PostgreSQL execute la requete sous-jacente. Les vues servent a simplifier les requetes complexes, a controler l'acces aux donnees (en ne montrant que certaines colonnes) et a fournir une abstraction stable meme si les tables sous-jacentes evoluent.</p>
+            <p>Les vues ne stockent pas de donnees : elles sont recalculees a chaque appel. Pour des besoins de performance sur des requetes couteuses, utilisez plutot des <strong>vues materialisees</strong>.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Vues</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Vue simple : statistiques par etudiant</span>
+<span class="kw">CREATE VIEW</span> v_etudiants_stats <span class="kw">AS</span>
+<span class="kw">SELECT</span>
+    e.id,
+    e.nom,
+    e.prenom,
+    <span class="fn">COUNT</span>(n.id) <span class="kw">AS</span> nb_notes,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(n.note), <span class="num">2</span>) <span class="kw">AS</span> moyenne,
+    <span class="fn">MIN</span>(n.note) <span class="kw">AS</span> note_min,
+    <span class="fn">MAX</span>(n.note) <span class="kw">AS</span> note_max,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN</span> <span class="fn">AVG</span>(n.note) <span class="op">&gt;=</span> <span class="num">10</span> <span class="kw">THEN</span> <span class="str">'Admis'</span>
+        <span class="kw">ELSE</span> <span class="str">'Recale'</span>
+    <span class="kw">END</span> <span class="kw">AS</span> statut
+<span class="kw">FROM</span> etudiants e
+<span class="kw">LEFT JOIN</span> notes n <span class="kw">ON</span> n.etudiant_id = e.id
+<span class="kw">GROUP BY</span> e.id, e.nom, e.prenom;
+
+<span class="cm">-- Utiliser la vue comme une table</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> v_etudiants_stats <span class="kw">WHERE</span> moyenne <span class="op">&gt;</span> <span class="num">14</span>;
+
+<span class="cm">-- Modifier une vue existante</span>
+<span class="kw">CREATE OR REPLACE VIEW</span> v_etudiants_stats <span class="kw">AS</span>
+<span class="cm">-- ... nouvelle requete ...</span>
+;
+
+<span class="cm">-- Vue materialisee (stocke les donnees physiquement)</span>
+<span class="kw">CREATE MATERIALIZED VIEW</span> mv_rapport_mensuel <span class="kw">AS</span>
+<span class="kw">SELECT</span>
+    <span class="fn">DATE_TRUNC</span>(<span class="str">'month'</span>, date_commande) <span class="kw">AS</span> mois,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> nb_commandes,
+    <span class="fn">SUM</span>(montant) <span class="kw">AS</span> ca_total,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(montant), <span class="num">2</span>) <span class="kw">AS</span> panier_moyen
+<span class="kw">FROM</span> commandes
+<span class="kw">GROUP BY</span> <span class="fn">DATE_TRUNC</span>(<span class="str">'month'</span>, date_commande)
+<span class="kw">ORDER BY</span> mois;
+
+<span class="cm">-- Rafraichir la vue materialisee</span>
+<span class="kw">REFRESH MATERIALIZED VIEW</span> mv_rapport_mensuel;
+
+<span class="cm">-- Rafraichir sans bloquer les lectures (necessite un index unique)</span>
+<span class="kw">CREATE UNIQUE INDEX</span> idx_mv_rapport_mois <span class="kw">ON</span> mv_rapport_mensuel (mois);
+<span class="kw">REFRESH MATERIALIZED VIEW CONCURRENTLY</span> mv_rapport_mensuel;</code></div>
+            </div>
+
+            <h3>Fonctions PL/pgSQL</h3>
+            <p><strong>PL/pgSQL</strong> est le langage procedural integre a PostgreSQL. Il permet de creer des fonctions et des procedures stockees avec une logique conditionnelle, des boucles, la gestion des erreurs et des variables. C'est l'equivalent du PL/SQL d'Oracle, mais specifique a PostgreSQL.</p>
+            <p>Les fonctions PL/pgSQL sont utiles pour encapsuler une logique metier complexe, creer des API de base de donnees, et implementer des validations qui depassent les possibilites des contraintes CHECK.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Fonctions PL/pgSQL</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Fonction qui retourne un scalaire</span>
+<span class="kw">CREATE OR REPLACE FUNCTION</span> <span class="fn">calculer_mention</span>(
+    p_moyenne <span class="type">NUMERIC</span>
+) <span class="kw">RETURNS</span> <span class="type">TEXT</span> <span class="kw">AS</span> $$
+<span class="kw">BEGIN</span>
+    <span class="kw">IF</span> p_moyenne <span class="op">&gt;=</span> <span class="num">16</span> <span class="kw">THEN</span>
+        <span class="kw">RETURN</span> <span class="str">'Tres Bien'</span>;
+    <span class="kw">ELSIF</span> p_moyenne <span class="op">&gt;=</span> <span class="num">14</span> <span class="kw">THEN</span>
+        <span class="kw">RETURN</span> <span class="str">'Bien'</span>;
+    <span class="kw">ELSIF</span> p_moyenne <span class="op">&gt;=</span> <span class="num">12</span> <span class="kw">THEN</span>
+        <span class="kw">RETURN</span> <span class="str">'Assez Bien'</span>;
+    <span class="kw">ELSIF</span> p_moyenne <span class="op">&gt;=</span> <span class="num">10</span> <span class="kw">THEN</span>
+        <span class="kw">RETURN</span> <span class="str">'Passable'</span>;
+    <span class="kw">ELSE</span>
+        <span class="kw">RETURN</span> <span class="str">'Insuffisant'</span>;
+    <span class="kw">END IF</span>;
+<span class="kw">END</span>;
+$$ <span class="kw">LANGUAGE</span> plpgsql <span class="kw">IMMUTABLE</span>;
+
+<span class="cm">-- Utilisation dans une requete</span>
+<span class="kw">SELECT</span> nom, note_moyenne, <span class="fn">calculer_mention</span>(note_moyenne) <span class="kw">AS</span> mention
+<span class="kw">FROM</span> etudiants;
+
+<span class="cm">-- Fonction qui retourne un ensemble de lignes (SETOF)</span>
+<span class="kw">CREATE OR REPLACE FUNCTION</span> <span class="fn">etudiants_par_mention</span>(
+    p_mention <span class="type">TEXT</span>
+) <span class="kw">RETURNS SETOF</span> etudiants <span class="kw">AS</span> $$
+<span class="kw">BEGIN</span>
+    <span class="kw">RETURN QUERY</span>
+    <span class="kw">SELECT</span> *
+    <span class="kw">FROM</span> etudiants
+    <span class="kw">WHERE</span> <span class="fn">calculer_mention</span>(note_moyenne) = p_mention;
+<span class="kw">END</span>;
+$$ <span class="kw">LANGUAGE</span> plpgsql <span class="kw">STABLE</span>;
+
+<span class="cm">-- Procedure stockee (depuis PostgreSQL 11)</span>
+<span class="kw">CREATE OR REPLACE PROCEDURE</span> <span class="fn">transferer_fonds</span>(
+    p_de <span class="type">INTEGER</span>,
+    p_vers <span class="type">INTEGER</span>,
+    p_montant <span class="type">NUMERIC</span>
+) <span class="kw">AS</span> $$
+<span class="kw">DECLARE</span>
+    v_solde <span class="type">NUMERIC</span>;
+<span class="kw">BEGIN</span>
+    <span class="cm">-- Verifier le solde</span>
+    <span class="kw">SELECT</span> solde <span class="kw">INTO</span> v_solde <span class="kw">FROM</span> comptes <span class="kw">WHERE</span> id = p_de;
+
+    <span class="kw">IF</span> v_solde <span class="op">&lt;</span> p_montant <span class="kw">THEN</span>
+        <span class="kw">RAISE EXCEPTION</span> <span class="str">'Solde insuffisant : % disponible, % demande'</span>,
+            v_solde, p_montant;
+    <span class="kw">END IF</span>;
+
+    <span class="kw">UPDATE</span> comptes <span class="kw">SET</span> solde = solde - p_montant <span class="kw">WHERE</span> id = p_de;
+    <span class="kw">UPDATE</span> comptes <span class="kw">SET</span> solde = solde + p_montant <span class="kw">WHERE</span> id = p_vers;
+
+    <span class="kw">COMMIT</span>;
+<span class="kw">END</span>;
+$$ <span class="kw">LANGUAGE</span> plpgsql;
+
+<span class="cm">-- Appeler une procedure</span>
+<span class="kw">CALL</span> <span class="fn">transferer_fonds</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">150.00</span>);</code></div>
+            </div>
+
+            <h3>Les Triggers</h3>
+            <p>Un <strong>trigger</strong> est un mecanisme qui execute automatiquement une fonction en reponse a un evenement sur une table (INSERT, UPDATE, DELETE, TRUNCATE). Les triggers peuvent se declencher <strong>BEFORE</strong> (avant l'operation, permettant de modifier les donnees ou d'annuler l'operation) ou <strong>AFTER</strong> (apres l'operation, pour les effets de bord comme l'audit ou la mise a jour de tables derivees).</p>
+            <p>Les triggers accedent aux variables speciales <code>NEW</code> (nouvelle version de la ligne) et <code>OLD</code> (ancienne version). Un trigger BEFORE peut modifier NEW pour changer les donnees avant leur ecriture.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Triggers</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Fonction trigger : mise a jour automatique de updated_at</span>
+<span class="kw">CREATE OR REPLACE FUNCTION</span> <span class="fn">maj_updated_at</span>()
+<span class="kw">RETURNS TRIGGER AS</span> $$
+<span class="kw">BEGIN</span>
+    NEW.updated_at = <span class="fn">CURRENT_TIMESTAMP</span>;
+    <span class="kw">RETURN</span> NEW;
+<span class="kw">END</span>;
+$$ <span class="kw">LANGUAGE</span> plpgsql;
+
+<span class="cm">-- Attacher le trigger a une table</span>
+<span class="kw">CREATE TRIGGER</span> trg_etudiants_updated_at
+    <span class="kw">BEFORE UPDATE ON</span> etudiants
+    <span class="kw">FOR EACH ROW</span>
+    <span class="kw">EXECUTE FUNCTION</span> <span class="fn">maj_updated_at</span>();
+
+<span class="cm">-- Trigger d'audit : log de toutes les modifications</span>
+<span class="kw">CREATE TABLE</span> audit_log (
+    id         <span class="type">BIGSERIAL</span>    <span class="kw">PRIMARY KEY</span>,
+    table_name <span class="type">TEXT</span>         <span class="kw">NOT NULL</span>,
+    operation  <span class="type">TEXT</span>         <span class="kw">NOT NULL</span>,
+    old_data   <span class="type">JSONB</span>,
+    new_data   <span class="type">JSONB</span>,
+    changed_by <span class="type">TEXT</span>         <span class="kw">DEFAULT</span> <span class="fn">current_user</span>,
+    changed_at <span class="type">TIMESTAMPTZ</span>  <span class="kw">DEFAULT</span> <span class="fn">NOW</span>()
+);
+
+<span class="kw">CREATE OR REPLACE FUNCTION</span> <span class="fn">log_audit</span>()
+<span class="kw">RETURNS TRIGGER AS</span> $$
+<span class="kw">BEGIN</span>
+    <span class="kw">INSERT INTO</span> audit_log (table_name, operation, old_data, new_data)
+    <span class="kw">VALUES</span> (
+        TG_TABLE_NAME,
+        TG_OP,
+        <span class="kw">CASE WHEN</span> TG_OP <span class="kw">IN</span> (<span class="str">'UPDATE'</span>, <span class="str">'DELETE'</span>)
+             <span class="kw">THEN</span> <span class="fn">to_jsonb</span>(OLD) <span class="kw">ELSE NULL END</span>,
+        <span class="kw">CASE WHEN</span> TG_OP <span class="kw">IN</span> (<span class="str">'INSERT'</span>, <span class="str">'UPDATE'</span>)
+             <span class="kw">THEN</span> <span class="fn">to_jsonb</span>(NEW) <span class="kw">ELSE NULL END</span>
+    );
+    <span class="kw">RETURN</span> <span class="fn">COALESCE</span>(NEW, OLD);
+<span class="kw">END</span>;
+$$ <span class="kw">LANGUAGE</span> plpgsql;
+
+<span class="kw">CREATE TRIGGER</span> trg_etudiants_audit
+    <span class="kw">AFTER INSERT OR UPDATE OR DELETE ON</span> etudiants
+    <span class="kw">FOR EACH ROW</span>
+    <span class="kw">EXECUTE FUNCTION</span> <span class="fn">log_audit</span>();</code></div>
+            </div>
+
+            <div class="tip-box best-practice">
+                <h4>Bonnes pratiques pour les triggers</h4>
+                <ul>
+                    <li>Gardez les triggers <strong>legers et rapides</strong>. Un trigger lent ralentit chaque operation sur la table.</li>
+                    <li>Evitez les <strong>cascades de triggers</strong> (un trigger qui declenche un autre trigger) -- elles rendent le systeme difficile a debugger.</li>
+                    <li>Utilisez <code>BEFORE</code> pour la validation et la modification des donnees, <code>AFTER</code> pour l'audit et les effets de bord.</li>
+                    <li>Documentez toujours vos triggers car ils representent de la logique "invisible" qui peut surprendre les nouveaux developpeurs.</li>
+                    <li>Pour les vues materialisees, planifiez un rafraichissement automatique avec <code>pg_cron</code> ou un cron systeme.</li>
+                </ul>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 11</h4>
+                <ol>
+                    <li>Creez une vue <code>v_catalogue</code> qui affiche les produits avec le nom de leur categorie, le prix TTC (prix * 1.20) et un indicateur de stock (Epuise / En stock / Stock faible).</li>
+                    <li>Creez une vue materialisee pour un rapport de ventes mensuel et configurez son rafraichissement.</li>
+                    <li>Ecrivez une fonction PL/pgSQL qui prend un etudiant_id en parametre et retourne un record avec son nom, sa moyenne et sa mention.</li>
+                    <li>Creez un trigger d'audit qui enregistre chaque modification de la table <code>produits</code> dans une table <code>audit_produits</code>.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     CHAPITRE 12 : Administration et Sauvegarde
+     ==================================================== -->
+<section id="ch12" class="chapter">
+    <div class="container">
+        <div class="chapter-header">
+            <div class="chapter-label">
+                <div class="chapter-label-num">12</div>
+                Chapitre 12
+            </div>
+            <h2>Administration et Sauvegarde</h2>
+            <p class="chapter-desc">Apprenez a sauvegarder et restaurer vos bases, a configurer la replication, a surveiller les performances et a gerer les roles et la securite en production.</p>
+        </div>
+
+        <div class="chapter-content">
+            <h3>Sauvegarde et restauration</h3>
+            <p>La sauvegarde est l'aspect le plus critique de l'administration d'une base de donnees. PostgreSQL offre plusieurs outils de sauvegarde, chacun adapte a des scenarios differents :</p>
+            <p><strong>pg_dump</strong> : exporte une base de donnees sous forme de fichier SQL ou d'archive binaire. C'est la methode la plus simple pour les bases de petite a moyenne taille. L'export est <strong>coherent</strong> (snapshot a l'instant T) meme si la base est en cours d'utilisation.</p>
+            <p><strong>pg_dumpall</strong> : exporte toutes les bases de donnees du cluster, y compris les roles et les tablespaces. Utile pour une sauvegarde complete du serveur.</p>
+            <p><strong>pg_basebackup</strong> : effectue une copie physique de l'ensemble du cluster PostgreSQL. C'est la base de la replication et du Point-In-Time Recovery (PITR).</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>Terminal -- Sauvegarde et restauration</span>
+                </div>
+                <div class="code-body"><code><span class="cm"># Sauvegarder une base en format SQL</span>
+<span class="kw">pg_dump</span> -U postgres -d cours_pg > sauvegarde.sql
+
+<span class="cm"># Sauvegarder en format archive compresse (recommande)</span>
+<span class="kw">pg_dump</span> -U postgres -d cours_pg -Fc -f sauvegarde.dump
+
+<span class="cm"># Sauvegarder avec compression et parallelisme</span>
+<span class="kw">pg_dump</span> -U postgres -d cours_pg -Fd -j 4 -f backup_dir/
+
+<span class="cm"># Sauvegarder une seule table</span>
+<span class="kw">pg_dump</span> -U postgres -d cours_pg -t etudiants -Fc -f etudiants.dump
+
+<span class="cm"># Sauvegarder le schema seulement (sans les donnees)</span>
+<span class="kw">pg_dump</span> -U postgres -d cours_pg --schema-only > schema.sql
+
+<span class="cm"># Restaurer depuis un fichier SQL</span>
+<span class="kw">psql</span> -U postgres -d nouvelle_base < sauvegarde.sql
+
+<span class="cm"># Restaurer depuis une archive</span>
+<span class="kw">pg_restore</span> -U postgres -d nouvelle_base -Fc sauvegarde.dump
+
+<span class="cm"># Restaurer avec parallelisme</span>
+<span class="kw">pg_restore</span> -U postgres -d nouvelle_base -j 4 -Fd backup_dir/
+
+<span class="cm"># Sauvegarder TOUTES les bases</span>
+<span class="kw">pg_dumpall</span> -U postgres > cluster_complet.sql</code></div>
+            </div>
+
+            <h3>VACUUM et maintenance</h3>
+            <p>En raison du MVCC, les UPDATE et DELETE ne suppriment pas physiquement les anciennes versions des lignes -- elles deviennent simplement "mortes" (dead tuples). <strong>VACUUM</strong> est le processus qui recupere cet espace pour le reutiliser. Sans VACUUM, la base peut croitre indefiniment (table bloat).</p>
+            <p>PostgreSQL lance automatiquement <code>autovacuum</code> en arriere-plan, mais il est important de comprendre son fonctionnement pour diagnostiquer les problemes de performance et ajuster la configuration si necessaire.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- VACUUM et maintenance</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- VACUUM standard : recupere l'espace pour reutilisation</span>
+<span class="kw">VACUUM</span> etudiants;
+
+<span class="cm">-- VACUUM ANALYZE : vacuum + mise a jour des statistiques</span>
+<span class="kw">VACUUM ANALYZE</span> etudiants;
+
+<span class="cm">-- VACUUM FULL : reecrit la table entierement (verrou exclusif !)</span>
+<span class="cm">-- A utiliser rarement, en maintenance planifiee</span>
+<span class="kw">VACUUM FULL</span> etudiants;
+
+<span class="cm">-- Verifier les dead tuples et l'etat du vacuum</span>
+<span class="kw">SELECT</span>
+    relname <span class="kw">AS</span> table_name,
+    n_live_tup <span class="kw">AS</span> lignes_actives,
+    n_dead_tup <span class="kw">AS</span> lignes_mortes,
+    <span class="fn">ROUND</span>(n_dead_tup::NUMERIC / <span class="fn">NULLIF</span>(n_live_tup + n_dead_tup, <span class="num">0</span>) * <span class="num">100</span>, <span class="num">2</span>) <span class="kw">AS</span> pct_mort,
+    last_vacuum,
+    last_autovacuum,
+    last_analyze
+<span class="kw">FROM</span> pg_stat_user_tables
+<span class="kw">ORDER BY</span> n_dead_tup <span class="kw">DESC</span>;
+
+<span class="cm">-- Taille des tables et index</span>
+<span class="kw">SELECT</span>
+    relname,
+    <span class="fn">pg_size_pretty</span>(<span class="fn">pg_total_relation_size</span>(relid)) <span class="kw">AS</span> taille_totale,
+    <span class="fn">pg_size_pretty</span>(<span class="fn">pg_table_size</span>(relid)) <span class="kw">AS</span> taille_table,
+    <span class="fn">pg_size_pretty</span>(<span class="fn">pg_indexes_size</span>(relid)) <span class="kw">AS</span> taille_index
+<span class="kw">FROM</span> pg_stat_user_tables
+<span class="kw">ORDER BY</span> <span class="fn">pg_total_relation_size</span>(relid) <span class="kw">DESC</span>;</code></div>
+            </div>
+
+            <h3>Replication</h3>
+            <p>La <strong>replication</strong> consiste a maintenir des copies synchronisees de vos donnees sur plusieurs serveurs. Elle sert a la haute disponibilite (failover), a la repartition de charge (lecture sur les replicas) et a la reprise apres sinistre.</p>
+            <p>PostgreSQL supporte nativement la <strong>replication en streaming</strong> : le serveur primaire envoie en continu les enregistrements WAL aux serveurs secondaires (replicas). La replication peut etre <strong>asynchrone</strong> (les replicas peuvent avoir un leger retard) ou <strong>synchrone</strong> (le COMMIT attend la confirmation du replica).</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>Configuration -- Replication</span>
+                </div>
+                <div class="code-body"><code><span class="cm"># postgresql.conf du serveur PRIMAIRE</span>
+wal_level = replica
+max_wal_senders = 5
+wal_keep_size = 1GB
+
+<span class="cm"># pg_hba.conf : autoriser la replication</span>
+host replication replicateur 192.168.1.0/24 scram-sha-256
+
+<span class="cm"># Sur le serveur REPLICA : creer la copie initiale</span>
+<span class="kw">pg_basebackup</span> -h primaire -U replicateur -D /var/lib/postgresql/data \
+    --checkpoint=fast --wal-method=stream -P
+
+<span class="cm"># postgresql.conf du REPLICA</span>
+primary_conninfo = 'host=primaire port=5432 user=replicateur password=...'
+hot_standby = on
+
+<span class="cm"># Verifier l'etat de la replication (sur le primaire)</span>
+<span class="kw">SELECT</span>
+    client_addr,
+    state,
+    sent_lsn,
+    write_lsn,
+    flush_lsn,
+    replay_lsn,
+    <span class="fn">pg_wal_lsn_diff</span>(sent_lsn, replay_lsn) <span class="kw">AS</span> retard_octets
+<span class="kw">FROM</span> pg_stat_replication;</code></div>
+            </div>
+
+            <h3>Roles, permissions et securite</h3>
+            <p>PostgreSQL gere l'acces via un systeme de <strong>roles</strong>. Un role peut etre un utilisateur (avec droit de connexion) ou un groupe. Les permissions sont accordees avec GRANT et revoquees avec REVOKE, a differents niveaux de granularite : base, schema, table, colonne, ou meme ligne (Row Level Security).</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span>SQL -- Roles et securite</span>
+                </div>
+                <div class="code-body"><code><span class="cm">-- Creer des roles</span>
+<span class="kw">CREATE ROLE</span> lecteur;
+<span class="kw">CREATE ROLE</span> editeur;
+<span class="kw">CREATE ROLE</span> admin_app <span class="kw">WITH LOGIN PASSWORD</span> <span class="str">'motdepasse_fort'</span>;
+
+<span class="cm">-- Accorder des permissions</span>
+<span class="kw">GRANT</span> <span class="fn">USAGE</span> <span class="kw">ON SCHEMA</span> public <span class="kw">TO</span> lecteur;
+<span class="kw">GRANT</span> <span class="fn">SELECT</span> <span class="kw">ON ALL TABLES IN SCHEMA</span> public <span class="kw">TO</span> lecteur;
+
+<span class="kw">GRANT</span> lecteur <span class="kw">TO</span> editeur;  <span class="cm">-- heritage des permissions</span>
+<span class="kw">GRANT</span> <span class="fn">INSERT</span>, <span class="fn">UPDATE</span>, <span class="fn">DELETE</span> <span class="kw">ON ALL TABLES IN SCHEMA</span> public <span class="kw">TO</span> editeur;
+
+<span class="cm">-- Pour les futures tables aussi</span>
+<span class="kw">ALTER DEFAULT PRIVILEGES IN SCHEMA</span> public
+<span class="kw">GRANT</span> <span class="fn">SELECT</span> <span class="kw">ON TABLES TO</span> lecteur;
+
+<span class="cm">-- Assigner un role a un utilisateur</span>
+<span class="kw">GRANT</span> editeur <span class="kw">TO</span> admin_app;
+
+<span class="cm">-- Row Level Security (RLS) : politique au niveau des lignes</span>
+<span class="kw">ALTER TABLE</span> documents <span class="kw">ENABLE ROW LEVEL SECURITY</span>;
+
+<span class="kw">CREATE POLICY</span> documents_owner_policy <span class="kw">ON</span> documents
+    <span class="kw">USING</span> (owner_id = <span class="fn">current_user</span>::INTEGER);
+
+<span class="cm">-- Monitoring : requetes actives et lentes</span>
+<span class="kw">SELECT</span>
+    pid,
+    <span class="fn">NOW</span>() - query_start <span class="kw">AS</span> duree,
+    state,
+    <span class="fn">LEFT</span>(query, <span class="num">100</span>) <span class="kw">AS</span> requete
+<span class="kw">FROM</span> pg_stat_activity
+<span class="kw">WHERE</span> state <span class="op">=</span> <span class="str">'active'</span>
+  <span class="kw">AND</span> query <span class="kw">NOT LIKE</span> <span class="str">'%pg_stat_activity%'</span>
+<span class="kw">ORDER BY</span> duree <span class="kw">DESC</span>;</code></div>
+            </div>
+
+            <div class="tip-box tip">
+                <h4>Conseil : Monitoring en production</h4>
+                <ul>
+                    <li>Activez <code>pg_stat_statements</code> pour suivre les requetes les plus lentes et les plus frequentes.</li>
+                    <li>Surveillez le ratio de cache hit avec <code>pg_stat_database</code> (objectif : &gt; 99%).</li>
+                    <li>Configurez des alertes sur le lag de replication, l'espace disque et les connexions actives.</li>
+                    <li>Planifiez les sauvegardes pg_dump quotidiennes et testez regulierement la restauration.</li>
+                    <li>Gardez PostgreSQL a jour : les mises a jour mineures contiennent des correctifs de securite importants.</li>
+                </ul>
+            </div>
+
+            <div class="tip-box best-practice">
+                <h4>Checklist de securite PostgreSQL</h4>
+                <ul>
+                    <li>Utilisez <code>scram-sha-256</code> (et non <code>md5</code> ou <code>trust</code>) dans <code>pg_hba.conf</code>.</li>
+                    <li>Chiffrez les connexions avec <strong>SSL/TLS</strong> (<code>ssl = on</code> dans postgresql.conf).</li>
+                    <li>Appliquez le <strong>principe du moindre privilege</strong> : chaque application a un role dedie avec uniquement les permissions necessaires.</li>
+                    <li>Activez <strong>Row Level Security (RLS)</strong> pour les applications multi-tenant.</li>
+                    <li>Ne faites jamais tourner l'application en tant que <code>postgres</code> (superutilisateur).</li>
+                    <li>Auditez les connexions et les requetes DDL avec <code>pgaudit</code>.</li>
+                </ul>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercices -- Chapitre 12</h4>
+                <ol>
+                    <li>Effectuez une sauvegarde de votre base en format archive compresse. Restaurez-la dans une nouvelle base et verifiez l'integrite des donnees.</li>
+                    <li>Creez trois roles (lecteur, editeur, admin) avec des permissions appropriees. Verifiez les acces en vous connectant avec chaque role.</li>
+                    <li>Ecrivez une requete pour identifier les 10 requetes les plus lentes de votre base (via pg_stat_statements).</li>
+                    <li>Verifiez l'etat de l'autovacuum sur toutes vos tables et identifiez celles qui ont le plus de dead tuples.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     FOOTER
+     ==================================================== -->
 <footer>
-    <p>© 2026 PgLearn — Cours PostgreSQL en Français. Hébergé sur GitHub Pages.</p>
+    <div class="container">
+        <p style="margin-bottom: 0.5rem; font-weight: 600; color: var(--text);">PgLearn -- Cours PostgreSQL en Francais</p>
+        <p>Un cours gratuit et open-source pour maitriser PostgreSQL du debutant a l'expert.</p>
+        <p style="margin-top: 1rem;">&copy; 2026 PgLearn. Tous droits reserves.</p>
+    </div>
 </footer>
 
 </body>
