@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours PostgreSQL — Maîtrisez les Bases de Données</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #336791;
+            --primary-light: #4a8db7;
+            --accent: #f97316;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #273548;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --radius: 16px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            backdrop-filter: blur(20px);
+            background: rgba(15, 23, 42, .8);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 1200px; margin: auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1rem 2rem;
+        }
+        .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary-light); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        nav ul { list-style: none; display: flex; gap: 2rem; }
+        nav a { color: var(--text-muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+        nav a:hover { color: #fff; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 6rem 2rem 4rem;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(51,103,145,.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(249,115,22,.08) 0%, transparent 50%);
+        }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2.5rem; }
+        .btn {
+            display: inline-block; padding: .9rem 2.4rem; border-radius: 99px;
+            font-weight: 700; text-decoration: none; font-size: 1rem; transition: transform .2s, box-shadow .2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; box-shadow: 0 4px 24px rgba(51,103,145,.4); }
+        .btn-outline { border: 2px solid var(--border); color: var(--text); margin-left: 1rem; }
+        .btn-outline:hover { border-color: var(--primary-light); }
+
+        .badge {
+            display: inline-block; padding: .4rem 1rem; border-radius: 99px; font-size: .8rem;
+            background: rgba(51,103,145,.15); color: var(--primary-light); border: 1px solid rgba(51,103,145,.3);
+            margin-bottom: 1.5rem; font-weight: 600;
+        }
+
+        /* SECTIONS */
+        section { padding: 6rem 2rem; }
+        .container { max-width: 1200px; margin: auto; }
+        .section-title {
+            text-align: center; margin-bottom: 4rem;
+        }
+        .section-title h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: .75rem; }
+        .section-title p { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* CARDS GRID */
+        .grid { display: grid; gap: 1.5rem; }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: transform .25s, border-color .25s, background .25s;
+        }
+        .card:hover { transform: translateY(-4px); border-color: var(--primary-light); background: var(--bg-card-hover); }
+        .card-icon {
+            width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, rgba(51,103,145,.2), rgba(249,115,22,.15));
+        }
+        .card h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+        .card p { color: var(--text-muted); font-size: .95rem; }
+
+        /* CHAPTERS */
+        .chapter-list { counter-reset: chapter; }
+        .chapter-item {
+            display: flex; gap: 1.5rem; padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: flex-start;
+        }
+        .chapter-num {
+            counter-increment: chapter;
+            min-width: 48px; height: 48px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 1.1rem; color: #fff;
+        }
+        .chapter-info h3 { font-size: 1.1rem; margin-bottom: .25rem; }
+        .chapter-info p { color: var(--text-muted); font-size: .9rem; }
+        .chapter-tag {
+            display: inline-block; padding: .2rem .6rem; border-radius: 6px; font-size: .7rem;
+            background: rgba(249,115,22,.12); color: var(--accent); margin-top: .5rem; font-weight: 600;
+        }
+
+        /* CODE BLOCK */
+        .code-block {
+            background: #0d1117; border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.5rem; overflow-x: auto; font-size: .9rem; line-height: 1.8;
+        }
+        .code-block code { font-family: 'Fira Code', 'Cascadia Code', monospace; }
+        .kw { color: #ff7b72; }
+        .fn { color: #d2a8ff; }
+        .str { color: #a5d6ff; }
+        .cm { color: #8b949e; }
+        .num { color: #79c0ff; }
+
+        /* CTA */
+        .cta {
+            text-align: center; padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(51,103,145,.12), rgba(249,115,22,.08));
+            border-radius: var(--radius); margin: 2rem auto; max-width: 1200px;
+        }
+        .cta h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .cta p { color: var(--text-muted); margin-bottom: 2rem; }
+
+        /* FOOTER */
+        footer {
+            text-align: center; padding: 3rem 2rem;
+            border-top: 1px solid var(--border); color: var(--text-muted); font-size: .85rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .btn-outline { margin-left: 0; margin-top: .75rem; display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="logo">Pg<span>Learn</span></a>
+        <ul>
+            <li><a href="#programme">Programme</a></li>
+            <li><a href="#chapitres">Chapitres</a></li>
+            <li><a href="#pratique">Pratique</a></li>
+            <li><a href="#commencer">Commencer</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <div class="badge">🐘 Cours Complet — Édition 2026</div>
+        <h1>Maîtrisez<br><span class="gradient">PostgreSQL</span></h1>
+        <p>Du premier SELECT aux requêtes avancées, apprenez à concevoir, interroger et optimiser des bases de données relationnelles avec PostgreSQL.</p>
+        <a href="#programme" class="btn btn-primary">Découvrir le programme</a>
+        <a href="#chapitres" class="btn btn-outline">Voir les chapitres</a>
+    </div>
+</section>
+
+<section id="programme">
+    <div class="container">
+        <div class="section-title">
+            <h2>Pourquoi PostgreSQL ?</h2>
+            <p>Le SGBD open-source le plus puissant et le plus fiable au monde.</p>
+        </div>
+        <div class="grid grid-3">
+            <div class="card">
+                <div class="card-icon">🏗️</div>
+                <h3>Modélisation Relationnelle</h3>
+                <p>Apprenez à concevoir des schémas normalisés, définir des clés primaires, étrangères et des contraintes d'intégrité.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Requêtes SQL Avancées</h3>
+                <p>Jointures, sous-requêtes, fonctions de fenêtrage, CTE récursifs — tout le SQL moderne à votre portée.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔒</div>
+                <h3>Sécurité & Rôles</h3>
+                <p>Gérez les utilisateurs, les permissions et les politiques de sécurité au niveau des lignes (RLS).</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Indexation & Performance</h3>
+                <p>Comprenez les index B-tree, GIN, GiST et apprenez à lire les plans d'exécution avec EXPLAIN ANALYZE.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <h3>Transactions & ACID</h3>
+                <p>Maîtrisez les niveaux d'isolation, le verrouillage et la gestion concurrente des données.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧩</div>
+                <h3>Extensions & JSON</h3>
+                <p>Explorez JSONB, PostGIS, pg_trgm et les extensions qui rendent PostgreSQL unique.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="chapitres" style="background: rgba(30,41,59,.5);">
+    <div class="container">
+        <div class="section-title">
+            <h2>Plan du Cours</h2>
+            <p>12 chapitres progressifs, du débutant à l'avancé.</p>
+        </div>
+        <div class="chapter-list">
+            <div class="chapter-item">
+                <div class="chapter-num">1</div>
+                <div class="chapter-info">
+                    <h3>Introduction aux Bases de Données</h3>
+                    <p>Concepts fondamentaux, modèle relationnel, algèbre relationnelle et installation de PostgreSQL.</p>
+                    <span class="chapter-tag">Débutant</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">2</div>
+                <div class="chapter-info">
+                    <h3>Créer et Gérer des Tables</h3>
+                    <p>CREATE TABLE, types de données, contraintes NOT NULL, UNIQUE, CHECK et valeurs par défaut.</p>
+                    <span class="chapter-tag">Débutant</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">3</div>
+                <div class="chapter-info">
+                    <h3>CRUD — Manipuler les Données</h3>
+                    <p>INSERT, SELECT, UPDATE, DELETE — les opérations fondamentales sur les données.</p>
+                    <span class="chapter-tag">Débutant</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">4</div>
+                <div class="chapter-info">
+                    <h3>Filtrage et Tri</h3>
+                    <p>WHERE, ORDER BY, LIMIT, OFFSET, LIKE, BETWEEN, IN et les opérateurs logiques.</p>
+                    <span class="chapter-tag">Débutant</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">5</div>
+                <div class="chapter-info">
+                    <h3>Jointures entre Tables</h3>
+                    <p>INNER JOIN, LEFT/RIGHT JOIN, FULL JOIN, CROSS JOIN et les auto-jointures.</p>
+                    <span class="chapter-tag">Intermédiaire</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">6</div>
+                <div class="chapter-info">
+                    <h3>Agrégation et Regroupement</h3>
+                    <p>GROUP BY, HAVING, COUNT, SUM, AVG, MIN, MAX et les fonctions d'agrégation.</p>
+                    <span class="chapter-tag">Intermédiaire</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">7</div>
+                <div class="chapter-info">
+                    <h3>Sous-requêtes et CTE</h3>
+                    <p>Sous-requêtes corrélées, WITH (Common Table Expressions) et CTE récursifs.</p>
+                    <span class="chapter-tag">Intermédiaire</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">8</div>
+                <div class="chapter-info">
+                    <h3>Fonctions de Fenêtrage</h3>
+                    <p>ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, PARTITION BY et frames de fenêtres.</p>
+                    <span class="chapter-tag">Avancé</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">9</div>
+                <div class="chapter-info">
+                    <h3>Index et Optimisation</h3>
+                    <p>Types d'index, EXPLAIN ANALYZE, stratégies d'optimisation et bonnes pratiques.</p>
+                    <span class="chapter-tag">Avancé</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">10</div>
+                <div class="chapter-info">
+                    <h3>Transactions et Concurrence</h3>
+                    <p>BEGIN, COMMIT, ROLLBACK, SAVEPOINT, niveaux d'isolation et deadlocks.</p>
+                    <span class="chapter-tag">Avancé</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">11</div>
+                <div class="chapter-info">
+                    <h3>Vues, Fonctions et Triggers</h3>
+                    <p>CREATE VIEW, fonctions PL/pgSQL, triggers BEFORE/AFTER et vues matérialisées.</p>
+                    <span class="chapter-tag">Avancé</span>
+                </div>
+            </div>
+            <div class="chapter-item">
+                <div class="chapter-num">12</div>
+                <div class="chapter-info">
+                    <h3>Administration et Sauvegarde</h3>
+                    <p>pg_dump, pg_restore, réplication, monitoring, VACUUM et maintenance.</p>
+                    <span class="chapter-tag">Avancé</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="pratique">
+    <div class="container">
+        <div class="section-title">
+            <h2>Exemples Pratiques</h2>
+            <p>Du SQL concret que vous pouvez exécuter immédiatement.</p>
+        </div>
+        <div class="grid grid-2">
+            <div class="code-block">
+                <code>
+<span class="cm">-- Créer une table avec contraintes</span><br>
+<span class="kw">CREATE TABLE</span> etudiants (<br>
+&nbsp;&nbsp;id <span class="fn">SERIAL</span> <span class="kw">PRIMARY KEY</span>,<br>
+&nbsp;&nbsp;nom <span class="fn">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>,<br>
+&nbsp;&nbsp;email <span class="fn">VARCHAR</span>(<span class="num">255</span>) <span class="kw">UNIQUE</span>,<br>
+&nbsp;&nbsp;date_inscription <span class="fn">DATE</span> <span class="kw">DEFAULT</span> <span class="fn">CURRENT_DATE</span>,<br>
+&nbsp;&nbsp;moyenne <span class="fn">NUMERIC</span>(<span class="num">4</span>,<span class="num">2</span>) <span class="kw">CHECK</span> (moyenne >= <span class="num">0</span>)<br>
+);
+                </code>
+            </div>
+            <div class="code-block">
+                <code>
+<span class="cm">-- Fenêtrage : classement par note</span><br>
+<span class="kw">SELECT</span><br>
+&nbsp;&nbsp;nom,<br>
+&nbsp;&nbsp;matiere,<br>
+&nbsp;&nbsp;note,<br>
+&nbsp;&nbsp;<span class="fn">RANK</span>() <span class="kw">OVER</span> (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">PARTITION BY</span> matiere<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">ORDER BY</span> note <span class="kw">DESC</span><br>
+&nbsp;&nbsp;) <span class="kw">AS</span> classement<br>
+<span class="kw">FROM</span> notes;
+                </code>
+            </div>
+            <div class="code-block">
+                <code>
+<span class="cm">-- CTE récursif : hiérarchie</span><br>
+<span class="kw">WITH RECURSIVE</span> arbre <span class="kw">AS</span> (<br>
+&nbsp;&nbsp;<span class="kw">SELECT</span> id, nom, parent_id, <span class="num">1</span> <span class="kw">AS</span> niveau<br>
+&nbsp;&nbsp;<span class="kw">FROM</span> categories<br>
+&nbsp;&nbsp;<span class="kw">WHERE</span> parent_id <span class="kw">IS NULL</span><br>
+&nbsp;&nbsp;<span class="kw">UNION ALL</span><br>
+&nbsp;&nbsp;<span class="kw">SELECT</span> c.id, c.nom, c.parent_id, a.niveau + <span class="num">1</span><br>
+&nbsp;&nbsp;<span class="kw">FROM</span> categories c<br>
+&nbsp;&nbsp;<span class="kw">JOIN</span> arbre a <span class="kw">ON</span> c.parent_id = a.id<br>
+)<br>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> arbre;
+                </code>
+            </div>
+            <div class="code-block">
+                <code>
+<span class="cm">-- Index et plan d'exécution</span><br>
+<span class="kw">CREATE INDEX</span> idx_etudiants_nom<br>
+&nbsp;&nbsp;<span class="kw">ON</span> etudiants <span class="kw">USING</span> <span class="fn">btree</span> (nom);<br><br>
+<span class="kw">EXPLAIN ANALYZE</span><br>
+<span class="kw">SELECT</span> *<br>
+<span class="kw">FROM</span> etudiants<br>
+<span class="kw">WHERE</span> nom <span class="kw">LIKE</span> <span class="str">'Mar%'</span><br>
+<span class="kw">ORDER BY</span> date_inscription <span class="kw">DESC</span>;
+                </code>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="commencer">
+    <div class="container">
+        <div class="cta">
+            <h2>Prêt à Maîtriser PostgreSQL ?</h2>
+            <p>Commencez dès aujourd'hui avec le chapitre 1 — c'est gratuit et en français.</p>
+            <a href="#chapitres" class="btn btn-primary">Commencer le Cours</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 PgLearn — Cours PostgreSQL en Français. Hébergé sur GitHub Pages.</p>
+</footer>
+
+</body>
+</html>
